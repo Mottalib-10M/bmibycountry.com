@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, REVIEW_CYCLE_MONTHS } from '../../data/site-config';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy of BMI by Country: sources, figures and fixes" description="How BMI by Country writes its pages: WHO, national ministries and obesity societies only, every cut-off read from one data file, and each limit of BMI stated plainly." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Editorial policy</h1>
+    <h2>What counts as a source</h2>
+    <p>The World Health Organization; national health ministries and agencies (Japan’s Ministry of Health, Labour and Welfare, China’s National Health Commission); national guideline bodies (NICE in the United Kingdom); national obesity societies when the ministry relies on their classification (JASSO in Japan, KSSO in Korea); consensus statements published in peer-reviewed journals (India, 2009); and the original papers of the ideal-weight equations. Health blogs, fitness apps and commercial calculators are read to know what people ask, never as the source of a number.</p>
+    <h2>How a figure reaches a page</h2>
+    <p>No threshold is typed into the text. One data file holds every cut-off, coefficient and growth table with its source and the date it was read; the calculators and the pages read that file. The tests check every cut-off at its boundary, each ideal-weight formula against its published coefficients and the WHO growth curves against the WHO tables, month by month; the site is not built if one drifts.</p>
+    <h2>Health content</h2>
+    <p>BMI is a screening measure. Every page says what it cannot see (muscle, bone, where fat sits, pregnancy) and sends the reader to a doctor for a decision. We do not write weight-loss targets, diets or exercise plans, and we do not describe a category as a diagnosis.</p>
+    <h2>Independence</h2>
+    <p>{AUTHOR_NAME} receives nothing from clinics, diet programmes, laboratories or makers of supplements or medicines, and links to none of them. There is no advertising today; if advertising is added it will be labelled and will never come from a weight-loss product.</p>
+    <h2>Review and corrections</h2>
+    <p>The site is reviewed at least every {REVIEW_CYCLE_MONTHS} months and whenever one of the bodies cited publishes a new guideline. A reported error is checked against the source and, once fixed, moves the date shown on the page. Write through the <a href={route('contact', lang)}>contact page</a>; the calculations are explained on the <a href={route('method', lang)}>method page</a>.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,206 @@
+{
+  "_lisezmoi": "Every cut-off and coefficient of the site lives here, never in a page (RECETTE-SITE.md §4). Each value was read on the source named in its `source` key on retrieved_at. Cut-offs are the lower bound of the next band: a BMI belongs to the first band whose `upTo` it is below, after rounding to one decimal as printed.",
+  "year": 2026,
+  "retrieved_at": "2026-10-31",
+  "valid_from": "2026-01-01",
+  "valid_to": "2026-12-31",
+  "bmiRounding": 1,
+  "norms": {
+    "who": {
+      "source": "who-trs894",
+      "note": "WHO international classification of adult BMI (TRS 894, 2000). Overweight from 25 and obesity from 30 restated in the WHO fact sheet.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 25, "cls": "normal" },
+        { "upTo": 30, "cls": "over" },
+        { "upTo": 35, "cls": "ob1" },
+        { "upTo": 40, "cls": "ob2" },
+        { "upTo": null, "cls": "ob3" }
+      ]
+    },
+    "whoAsia": {
+      "source": "who-asia-2004",
+      "note": "WHO expert consultation (Lancet 2004): public health action points 23, 27.5, 32.5 and 37.5 for Asian populations; the WHO cut-offs remain the international classification.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 23, "cls": "normal" },
+        { "upTo": 27.5, "cls": "over" },
+        { "upTo": 32.5, "cls": "ob1" },
+        { "upTo": 37.5, "cls": "ob2" },
+        { "upTo": null, "cls": "ob3" }
+      ]
+    },
+    "china": {
+      "source": "china-wst428",
+      "note": "WS/T 428-2013 Criteria of weight for adults, table 1: under 18.5 underweight, 18.5 to under 24.0 normal, 24.0 to under 28.0 overweight, 28.0 and over obesity. Adults aged 18 and over.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 24, "cls": "normal" },
+        { "upTo": 28, "cls": "over" },
+        { "upTo": null, "cls": "ob" }
+      ]
+    },
+    "japan": {
+      "source": "japan-mhlw-bmi",
+      "note": "Japan Society for the Study of Obesity, Guidelines for the management of obesity disease 2022, as used by the MHLW e-health net BMI check: under 18.5 low weight, 18.5 to under 25 normal, then obesity grades 1 to 4 every 5 points; 35 and over is severe obesity.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 25, "cls": "normal" },
+        { "upTo": 30, "cls": "ob1" },
+        { "upTo": 35, "cls": "ob2" },
+        { "upTo": 40, "cls": "ob3" },
+        { "upTo": null, "cls": "ob4" }
+      ]
+    },
+    "korea": {
+      "source": "korea-ksso-2022",
+      "note": "Korean Society for the Study of Obesity, 2022 update (Haam et al., J Obes Metab Syndr 2023): 23 to 24.9 pre-obesity, class I 25 to 29.9, class II 30 to 34.9, class III 35 and over.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 23, "cls": "normal" },
+        { "upTo": 25, "cls": "over" },
+        { "upTo": 30, "cls": "ob1" },
+        { "upTo": 35, "cls": "ob2" },
+        { "upTo": null, "cls": "ob3" }
+      ]
+    },
+    "india": {
+      "source": "india-2009",
+      "note": "Consensus statement for Asian Indians (Misra et al., JAPI 2009): normal 18.0 to 22.9, overweight 23.0 to 24.9, obesity 25 and over.",
+      "bands": [
+        { "upTo": 18, "cls": "under" },
+        { "upTo": 23, "cls": "normal" },
+        { "upTo": 25, "cls": "over" },
+        { "upTo": null, "cls": "ob" }
+      ]
+    },
+    "nice": {
+      "source": "nice-ng246",
+      "note": "NICE NG246 recommendation 1.9.10: healthy weight 18.5 to 24.9, overweight 25 to 29.9, obesity class 1 30 to 34.9, class 2 35 to 39.9, class 3 40 or more.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 25, "cls": "normal" },
+        { "upTo": 30, "cls": "over" },
+        { "upTo": 35, "cls": "ob1" },
+        { "upTo": 40, "cls": "ob2" },
+        { "upTo": null, "cls": "ob3" }
+      ]
+    },
+    "niceLower": {
+      "source": "nice-ng246",
+      "note": "NICE NG246 recommendation 1.9.11: South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background: overweight 23 to 27.4, obesity 27.5 or above; classes 2 and 3 reduced by 2.5.",
+      "bands": [
+        { "upTo": 18.5, "cls": "under" },
+        { "upTo": 23, "cls": "normal" },
+        { "upTo": 27.5, "cls": "over" },
+        { "upTo": 32.5, "cls": "ob1" },
+        { "upTo": 37.5, "cls": "ob2" },
+        { "upTo": null, "cls": "ob3" }
+      ]
+    }
+  },
+  "origins": {
+    "global": { "primary": "who" },
+    "uk": { "primary": "nice" },
+    "ukLower": { "primary": "niceLower" },
+    "japan": { "primary": "japan" },
+    "china": { "primary": "china" },
+    "korea": { "primary": "korea" },
+    "india": { "primary": "india" },
+    "asia": { "primary": "whoAsia" }
+  },
+  "japanTargetByAge": {
+    "source": "japan-dri-2025",
+    "note": "Dietary Reference Intakes for Japanese (2025), energy chapter, table of target BMI ranges for adults (18 and over).",
+    "rows": [
+      { "from": 18, "to": 49, "min": 18.5, "max": 24.9 },
+      { "from": 50, "to": 64, "min": 20.0, "max": 24.9 },
+      { "from": 65, "to": 74, "min": 21.5, "max": 24.9 },
+      { "from": 75, "to": null, "min": 21.5, "max": 24.9 }
+    ]
+  },
+  "japanStandardBmi": { "value": 22, "source": "japan-mhlw-bmi" },
+  "niceOlderAge": { "from": 65, "source": "nice-ng246", "note": "Recommendation 1.9.13: interpret BMI with caution at 65 and over." },
+  "waistToHeight": {
+    "source": "nice-ng246",
+    "note": "Recommendation 1.9.14, adults with BMI under 35: 0.4 to 0.49 healthy, 0.5 to 0.59 increased, 0.6 or more high central adiposity.",
+    "healthyFrom": 0.4, "increasedFrom": 0.5, "highFrom": 0.6, "bmiMax": 35
+  },
+  "ideal": {
+    "source": "pai-2000",
+    "inchCm": 2.54,
+    "baseInches": 60,
+    "lbKg": 0.45359237,
+    "formulas": {
+      "devine": { "unit": "kg", "m": [50, 2.3], "f": [45.5, 2.3], "year": 1974, "source": "pai-2000" },
+      "robinson": { "unit": "kg", "m": [51.65, 1.85], "f": [48.67, 1.65], "year": 1983, "source": "robinson-1983" },
+      "miller": { "unit": "kg", "m": [56.2, 1.41], "f": [53.1, 1.36], "year": 1983, "source": "miller-1983" },
+      "hamwi": { "unit": "lb", "m": [106, 6], "f": [100, 5], "year": 1964, "source": "pai-2000" }
+    }
+  },
+  "child": {
+    "source": "who-5-19",
+    "ageMinYears": 5,
+    "ageMaxYears": 19,
+    "adultFromYears": 18,
+    "thinnessSevere": -3,
+    "thinness": -2,
+    "overweight": 1,
+    "obesity": 2
+  },
+  "limits": { "heightCmMin": 100, "heightCmMax": 230, "weightKgMin": 20, "weightKgMax": 300 },
+  "sources": {
+    "who-trs894": {
+      "url": "https://iris.who.int/handle/10665/42330",
+      "label": { "en": "WHO Technical Report Series 894, Obesity: preventing and managing the global epidemic (2000)", "es": "OMS, Serie de Informes Técnicos 894, Obesity: preventing and managing the global epidemic (2000)", "ar": "منظمة الصحة العالمية، سلسلة التقارير التقنية 894: السمنة، الوقاية من الوباء العالمي وإدارته (2000)", "ja": "WHO技術報告書シリーズ894「Obesity: preventing and managing the global epidemic」（2000年）" }
+    },
+    "who-factsheet": {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "label": { "en": "WHO fact sheet, Obesity and overweight (adult and child definitions)", "es": "OMS, nota descriptiva Obesidad y sobrepeso (definiciones para adultos y niños)", "ar": "منظمة الصحة العالمية، صحيفة وقائع السمنة وزيادة الوزن (تعاريف البالغين والأطفال)", "ja": "WHOファクトシート「Obesity and overweight」（成人と子どもの定義）" }
+    },
+    "who-asia-2004": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/",
+      "label": { "en": "WHO expert consultation, Appropriate body-mass index for Asian populations, The Lancet 2004;363:157-63", "es": "Consulta de expertos de la OMS, Appropriate body-mass index for Asian populations, The Lancet 2004;363:157-63", "ar": "مشاورة خبراء منظمة الصحة العالمية، مؤشر كتلة الجسم المناسب للسكان الآسيويين، The Lancet 2004;363:157-63", "ja": "WHO専門家協議「アジア人集団に適したBMI」The Lancet 2004;363:157-63" }
+    },
+    "china-wst428": {
+      "url": "http://www.nhc.gov.cn/ewebeditor/uploadfile/2013/08/20130808135715967.pdf",
+      "label": { "en": "National Health Commission of China, WS/T 428-2013 Criteria of weight for adults (PDF)", "es": "Comisión Nacional de Salud de China, norma WS/T 428-2013 sobre el peso de los adultos (PDF)", "ar": "لجنة الصحة الوطنية في الصين، المعيار WS/T 428-2013 لتصنيف وزن البالغين (PDF)", "ja": "中国国家衛生健康委員会 WS/T 428-2013「成人体重判定」（PDF）" }
+    },
+    "japan-mhlw-bmi": {
+      "url": "https://kennet.mhlw.go.jp/information/information/metabolic/bmi_check.html",
+      "label": { "en": "Ministry of Health, Labour and Welfare of Japan, e-health net BMI check (JASSO obesity grades, guideline 2022)", "es": "Ministerio de Sanidad, Trabajo y Bienestar de Japón, e-health net, comprobación del IMC (grados de obesidad de la JASSO, guía 2022)", "ar": "وزارة الصحة والعمل والرعاية الاجتماعية في اليابان، أداة e-health net لفحص مؤشر كتلة الجسم (درجات السمنة لدى JASSO، دليل 2022)", "ja": "厚生労働省 e-ヘルスネット「BMIチェック」（日本肥満学会『肥満症診療ガイドライン2022』の肥満度分類）" }
+    },
+    "japan-dri-2025": {
+      "url": "https://www.mhlw.go.jp/content/10904750/001316461.pdf",
+      "label": { "en": "MHLW, Dietary Reference Intakes for Japanese (2025), energy chapter: target BMI by age (PDF, Japanese)", "es": "Ministerio de Sanidad de Japón, Ingestas dietéticas de referencia 2025, capítulo de energía: IMC objetivo por edad (PDF, japonés)", "ar": "وزارة الصحة اليابانية، المدخول الغذائي المرجعي لليابانيين 2025، فصل الطاقة: مؤشر كتلة الجسم المستهدف حسب العمر (PDF، باليابانية)", "ja": "厚生労働省「日本人の食事摂取基準（2025年版）」エネルギーの章：目標とするBMIの範囲（PDF）" }
+    },
+    "korea-ksso-2022": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10327686/",
+      "label": { "en": "Haam et al., Diagnosis of Obesity: 2022 Update of Clinical Practice Guidelines for Obesity by the Korean Society for the Study of Obesity, J Obes Metab Syndr 2023;32:121-129", "es": "Haam y cols., Diagnóstico de la obesidad: actualización 2022 de la guía de la Sociedad Coreana para el Estudio de la Obesidad, J Obes Metab Syndr 2023;32:121-129", "ar": "Haam وزملاؤه، تشخيص السمنة: تحديث 2022 لإرشادات الجمعية الكورية لدراسة السمنة، J Obes Metab Syndr 2023;32:121-129", "ja": "Haamら「肥満の診断：韓国肥満学会（KSSO）診療ガイドライン2022年改訂」J Obes Metab Syndr 2023;32:121-129" }
+    },
+    "india-2009": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19582986/",
+      "label": { "en": "Misra et al., Consensus statement for diagnosis of obesity, abdominal obesity and the metabolic syndrome for Asian Indians, JAPI 2009;57:163-70", "es": "Misra y cols., Declaración de consenso para el diagnóstico de la obesidad en la población india, JAPI 2009;57:163-70", "ar": "Misra وزملاؤه، بيان إجماع لتشخيص السمنة والسمنة البطنية والمتلازمة الأيضية لدى الهنود الآسيويين، JAPI 2009;57:163-70", "ja": "Misraら「アジア系インド人の肥満・腹部肥満・メタボリックシンドローム診断のためのコンセンサス声明」JAPI 2009;57:163-70" }
+    },
+    "nice-ng246": {
+      "url": "https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity",
+      "label": { "en": "NICE guideline NG246, Overweight and obesity management, recommendations 1.9.10 to 1.9.14", "es": "Guía NICE NG246 (Reino Unido), manejo del sobrepeso y la obesidad, recomendaciones 1.9.10 a 1.9.14", "ar": "إرشادات NICE NG246 (المملكة المتحدة)، إدارة زيادة الوزن والسمنة، التوصيات 1.9.10 إلى 1.9.14", "ja": "英国NICEガイドラインNG246「過体重と肥満の管理」勧告1.9.10〜1.9.14" }
+    },
+    "who-5-19": {
+      "url": "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age",
+      "label": { "en": "WHO Growth Reference 2007, BMI-for-age 5 to 19 years (tables of L, M and S)", "es": "Referencia de crecimiento de la OMS 2007, IMC para la edad de 5 a 19 años (tablas L, M y S)", "ar": "مرجع النمو لمنظمة الصحة العالمية 2007، مؤشر كتلة الجسم حسب العمر من 5 إلى 19 سنة (جداول L وM وS)", "ja": "WHO成長基準2007「BMI-for-age（5〜19歳）」（L・M・S表）" }
+    },
+    "pai-2000": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10981254/",
+      "label": { "en": "Pai and Paloucek, The origin of the ideal body weight equations, Ann Pharmacother 2000;34:1066-9 (Devine and Hamwi formulas)", "es": "Pai y Paloucek, The origin of the ideal body weight equations, Ann Pharmacother 2000;34:1066-9 (fórmulas de Devine y Hamwi)", "ar": "Pai وPaloucek، أصل معادلات الوزن المثالي، Ann Pharmacother 2000;34:1066-9 (معادلتا Devine وHamwi)", "ja": "Pai・Paloucek「理想体重式の起源」Ann Pharmacother 2000;34:1066-9（Devine式・Hamwi式）" }
+    },
+    "robinson-1983": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6869387/",
+      "label": { "en": "Robinson et al., Determination of ideal body weight for drug dosage calculations, Am J Hosp Pharm 1983;40:1016-9", "es": "Robinson y cols., Determination of ideal body weight for drug dosage calculations, Am J Hosp Pharm 1983;40:1016-9", "ar": "Robinson وزملاؤه، تحديد الوزن المثالي لحساب جرعات الأدوية، Am J Hosp Pharm 1983;40:1016-9", "ja": "Robinsonら「薬用量計算のための理想体重の決定」Am J Hosp Pharm 1983;40:1016-9" }
+    },
+    "miller-1983": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6638023/",
+      "label": { "en": "Miller et al., Determining ideal body weight (and mass), Am J Hosp Pharm 1983;40:1622-5", "es": "Miller y cols., Determining ideal body weight (and mass), Am J Hosp Pharm 1983;40:1622-5", "ar": "Miller وزملاؤه، تحديد الوزن المثالي (والكتلة)، Am J Hosp Pharm 1983;40:1622-5", "ja": "Millerら「理想体重（と体格）の決定」Am J Hosp Pharm 1983;40:1622-5" }
+    }
+  }
+}

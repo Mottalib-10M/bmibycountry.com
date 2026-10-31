@@ -1,0 +1,24 @@
+---
+/** Embeddable page (iframe): the BMI comparator alone, in this language. noindex, outside the sitemap. */
+import '../../styles/global.css';
+import Tool from '../../components/Tool.astro';
+import { SITE_URL, SITE_NAMES } from '../../data/site-config';
+import { EMBED } from '../../i18n/embed';
+const lang = 'ja';
+const e = EMBED[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{e.title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/${lang}/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <main><Tool kind="bmi" idPrefix="embed" lang={lang} /></main>
+    <p class="mt-2 text-center text-xs text-navy-600"><a href={`${SITE_URL}/${lang}/`} target="_blank" rel="noopener" class="underline">{SITE_NAMES[lang]}</a> · {e.credit}</p>
+  </body>
+</html>

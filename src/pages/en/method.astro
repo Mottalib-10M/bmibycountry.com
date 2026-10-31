@@ -1,0 +1,64 @@
+---
+/** Method: every rule, every formula, the data, the tests, the limits. Figures from the kit. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { helpers } from '../../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../../lib/seo';
+const lang = 'en';
+const h = helpers(lang);
+const path = route('method', lang);
+const title = 'BMI Calculation Method 2026: Cut-offs, Formulas and Tests';
+const description = 'How the 2026 BMI and ideal weight calculators work: the eight official scales, one-decimal rounding, Devine, Robinson, Miller and Hamwi, WHO growth curves.';
+const P = h.P;
+const ex = { kg: 70, cm: 170 };
+const exB = h.bmi(ex.kg, ex.cm);
+const id = h.ideal('m', 175);
+const jt = h.japanTarget(70)!;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How we calculate', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How we calculate', path }])]} breadcrumbs={[{ label: 'How we calculate' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>How the calculators work</h1>
+    <p>Every calculator runs in your browser on three small engines and one data file holding the cut-offs, coefficients and growth tables of {P.year}, each with its source. Sources were read on {h.day(P.retrieved_at)}. Nothing you type is sent anywhere.</p>
+
+    <h2>1. Body mass index</h2>
+    <p>BMI is weight in kilograms divided by the square of height in metres. Pounds and feet are converted first (1 lb = {P.ideal.lbKg} kg, 1 inch = {P.ideal.inchCm} cm). Example: {h.kg(ex.kg)} at {h.cm(ex.cm)} gives {h.b1(exB)}. The BMI is rounded to one decimal before it is placed in a band, so the figure shown and the category always agree: a BMI that prints {h.b1(25)} is never called normal weight by a scale whose normal band ends below 25. For the same reason, the weight ranges shown at a height are the lowest and highest weights whose BMI prints inside the band.</p>
+
+    <h2>2. The eight scales</h2>
+    <p>Each scale is a list of bands with their upper limits, read from the body that publishes it:</p>
+    <Fragment set:html={h.cutTable()} />
+    <ul>
+      <li><strong>{h.norm('who')}</strong>: <Fragment set:html={h.src('who-trs894', 'WHO Technical Report Series 894')} />, confirmed by the <Fragment set:html={h.src('who-factsheet', 'WHO fact sheet')} />.</li>
+      <li><strong>{h.norm('whoAsia')}</strong>: the <Fragment set:html={h.src('who-asia-2004', 'WHO expert consultation published in The Lancet in 2004')} />, which kept the international bands and added public-health action points at 23, 27.5, 32.5 and 37.5.</li>
+      <li><strong>{h.norm('nice')}</strong> and <strong>{h.norm('niceLower')}</strong>: <Fragment set:html={h.src('nice-ng246', 'NICE guideline NG246, recommendations 1.9.10 to 1.9.14')} />. For people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background, overweight starts at 23 and obesity at 27.5.</li>
+      <li><strong>{h.norm('japan')}</strong>: the grades of the Japan Society for the Study of Obesity, as published by the <Fragment set:html={h.src('japan-mhlw-bmi', 'Ministry of Health, Labour and Welfare')} />. There is no overweight band: obesity grade 1 starts at 25.</li>
+      <li><strong>{h.norm('china')}</strong>: <Fragment set:html={h.src('china-wst428', 'health industry standard WS/T 428-2013')} /> of the National Health Commission.</li>
+      <li><strong>{h.norm('korea')}</strong>: <Fragment set:html={h.src('korea-ksso-2022', 'the 2022 guideline of the Korean Society for the Study of Obesity')} />.</li>
+      <li><strong>{h.norm('india')}</strong>: <Fragment set:html={h.src('india-2009', 'the 2009 consensus statement for Asian Indians')} />.</li>
+    </ul>
+    <p>The country or background you choose only picks which scale is shown first; the comparator always shows all eight.</p>
+
+    <h2>3. Age</h2>
+    <p>Adult cut-offs apply from {P.child.adultFromYears}. Japan sets a different target BMI by age in its <Fragment set:html={h.src('japan-dri-2025', 'Dietary Reference Intakes 2025')} />: at 70 the target is {h.dec(jt.min, 1)} to {h.dec(jt.max, 1)}. NICE notes that BMI is less reliable from age {P.niceOlderAge.from}, when muscle is lost; the calculator says so but does not move the cut-offs, because no national scale moves them.</p>
+
+    <h2>4. Children and teenagers</h2>
+    <p>From 5 to 19 years, BMI is compared with the <Fragment set:html={h.src('who-5-19', 'WHO Growth Reference 2007')} /> for the child’s sex and age in months. The engine applies the LMS method published by WHO, z = ((BMI / M)<sup>L</sup> − 1) / (L × S), with the WHO adjustment beyond ±3 SD. Thinness is below −2 SD, overweight above +1 SD and obesity above +2 SD, the cut-offs WHO gives for this age group. Under 5, WHO uses a different standard, which this site does not cover.</p>
+
+    <h2>5. Ideal weight</h2>
+    <p>The four equations add a fixed amount per inch above five feet to a base weight; they are taken from <Fragment set:html={h.src('pai-2000', 'Pai and Paloucek (2000)')} />, <Fragment set:html={h.src('robinson-1983', 'Robinson and colleagues (1983)')} /> and <Fragment set:html={h.src('miller-1983', 'Miller and colleagues (1983)')} />. For a man of {h.cm(175)}, they give {h.wRange(id.min, id.max)}; the Japanese standard weight at BMI {P.japanStandardBmi.value} gives {h.kg(id.standard22)}. Below five feet the equations were not designed for use: the calculator extends the line and says so.</p>
+    <ul>
+      {h.FORMULA_IDS.map((f) => { const s = P.ideal.formulas[f]; return <li><strong>{h.formula(f)}</strong>: men {s.m[0]} {s.unit} + {s.m[1]} {s.unit} per inch, women {s.f[0]} {s.unit} + {s.f[1]} {s.unit} per inch.</li>; })}
+    </ul>
+
+    <h2>6. Tests</h2>
+    <p>At each build the tests check every cut-off of every scale on both sides of its boundary, the healthy range at each height from 140 to 210 cm against the classification, each ideal-weight formula against its published coefficients, and the WHO curves rebuilt from L, M and S against the WHO tables month by month. The site is not built if one fails.</p>
+
+    <h2>7. What is not modelled</h2>
+    <ul>
+      <li>Pregnancy and breastfeeding, children under five, people with an amputation.</li>
+      <li>Body fat percentage: BMI does not measure it and the site does not guess it.</li>
+      <li>Muscle mass in athletes, and loss of height with age.</li>
+      <li>Any target for weight loss or gain; that is a decision with a doctor.</li>
+    </ul>
+    <p>Corrections: <a href={route('contact', lang)}>contact page</a>. These are calculations from published rules, not a diagnosis.</p>
+  </article>
+</PageLayout>

@@ -1,0 +1,34 @@
+{
+ "accent": "#1D4F7A",
+ "symbol": "BMI",
+ "variants": [
+  {
+   "file": "og-en.png",
+   "title": "BMI by country\nevery official cut-off, side by side",
+   "subtitle": "WHO · Asia · China · Japan · Korea · India · NICE · ideal weight",
+   "badge": "Free, nothing sent",
+   "brand": "BMI by Country"
+  },
+  {
+   "file": "og-es.png",
+   "title": "IMC por país\nlos umbrales oficiales, lado a lado",
+   "subtitle": "OMS · Asia · China · Japón · Corea · India · NICE · peso ideal",
+   "badge": "Gratis, sin registro",
+   "brand": "BMI by Country"
+  },
+  {
+   "file": "og-ar.png",
+   "title": "BMI by country\nofficial cut-offs and ideal weight",
+   "subtitle": "WHO · Asia · China · Japan · Korea · India · NICE",
+   "badge": "Free, nothing sent",
+   "brand": "BMI by Country"
+  },
+  {
+   "file": "og-ja.png",
+   "title": "BMI by country\nJASSO, WHO and Asian cut-offs",
+   "subtitle": "WHO · Japan · China · Korea · India · NICE · ideal weight",
+   "badge": "Free, nothing sent",
+   "brand": "BMI by Country"
+  }
+ ]
+}

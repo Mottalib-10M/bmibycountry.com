@@ -1,0 +1,10 @@
+---
+/** Every topic page in this language (src/content/meta.ts + src/content/en/<id>.ts). */
+import ContentPage from '../../components/ContentPage.astro';
+import { guidesIn } from '../../lib/pages';
+export function getStaticPaths() {
+  return guidesIn('en').map((page) => ({ params: { slug: page.en!.slug }, props: { def: page } }));
+}
+const { def } = Astro.props;
+---
+<ContentPage page={def} lang="en" />

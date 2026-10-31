@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'en';
+const path = route('contact', lang);
+const description = 'Write to the publisher of BMI by Country about a cut-off, a formula or a source. E-mail only; we cannot answer questions about your own health or weight.';
+---
+<PageLayout title="Contact BMI by Country: corrections to a cut-off or a formula" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path, lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Contact</h1>
+    <p>By e-mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no form and no newsletter: the site sells nothing, so it has no reason to keep addresses.</p>
+    <h2>Messages that help</h2>
+    <ul>
+      <li>A national body that has changed its BMI cut-offs, with the link to the new text.</li>
+      <li>A page that states a threshold different from the source it cites, with the passage.</li>
+      <li>A result that looks wrong, with the height, weight, age and setting you entered.</li>
+      <li>Embedding the calculator on a clinic, school or community site: the code is on the <a href={route('widget', lang)}>embed page</a>.</li>
+    </ul>
+    <h2>What we cannot do</h2>
+    <p>We cannot assess your health, your child’s growth or a weight-loss plan, and we do not recommend any product or practitioner. Your doctor, nurse or a registered dietitian can.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>

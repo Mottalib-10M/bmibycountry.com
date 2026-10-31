@@ -1,0 +1,58 @@
+import type { Locale } from './routes';
+const en = {
+  updatedOn: 'Checked on', editorialPolicy: 'Editorial policy', contactLabel: 'Contact', reviewedBy: 'Worked out by',
+  skipToContent: 'Skip to content', mainNav: 'Main navigation', breadcrumbLabel: 'Breadcrumb', breadcrumbHome: 'Home', menuOpen: 'Open menu',
+  faqTitle: 'Questions people ask', relatedCalculators: 'Work out next', sourcesTitle: 'Where the cut-offs and formulas come from', writtenBy: 'Worked out by',
+  asOf: 'Cut-offs in force in 2026', lastUpdated: 'site checked on',
+  footerValidated: 'Sources: WHO, NICE, Japan’s Ministry of Health and JASSO, China’s National Health Commission, the Korean Society for the Study of Obesity, the 2009 Indian consensus, published ideal-weight equations',
+  footerBrowser: 'Computed in your browser · nothing you type leaves this page · no account',
+  footerDisclaimer: 'Independent site published by Radif Partners, a company based in France. It is not a medical practice or a health authority. BMI and ideal weight are screening estimates and do not replace advice from a doctor or dietitian.',
+  footerPopular: 'Most used',
+  notFound: 'This page does not exist. The calculator on the home page sets your BMI against the official cut-offs of eight bodies, side by side.',
+  readMore: 'Read the full answer',
+  estimate: 'Results are estimates for adults who are not pregnant, built on the cut-offs and formulas cited on each page. BMI does not see muscle, bone or where fat sits; it does not replace a medical opinion. Before changing how you eat or train, and for any child, talk to a doctor.',
+  langName: 'English',
+};
+const es: typeof en = {
+  updatedOn: 'Revisado el', editorialPolicy: 'Política editorial', contactLabel: 'Contacto', reviewedBy: 'Elaborado por',
+  skipToContent: 'Ir al contenido', mainNav: 'Navegación principal', breadcrumbLabel: 'Ruta de navegación', breadcrumbHome: 'Inicio', menuOpen: 'Abrir el menú',
+  faqTitle: 'Preguntas frecuentes', relatedCalculators: 'Calcule también', sourcesTitle: 'De dónde salen los umbrales y las fórmulas', writtenBy: 'Elaborado por',
+  asOf: 'Umbrales vigentes en 2026', lastUpdated: 'sitio revisado el',
+  footerValidated: 'Fuentes: OMS, NICE, Ministerio de Sanidad de Japón y JASSO, Comisión Nacional de Salud de China, Sociedad Coreana para el Estudio de la Obesidad, consenso indio de 2009, ecuaciones publicadas de peso ideal',
+  footerBrowser: 'Cálculo en su navegador · nada de lo que escribe sale de esta página · sin registro',
+  footerDisclaimer: 'Sitio independiente publicado por Radif Partners, empresa con sede en Francia. No es una consulta médica ni una autoridad sanitaria. El IMC y el peso ideal son estimaciones orientativas y no sustituyen el consejo de un médico o dietista.',
+  footerPopular: 'Lo más consultado',
+  notFound: 'Esta página no existe. La calculadora de la portada compara su IMC con los umbrales oficiales de ocho organismos, uno al lado del otro.',
+  readMore: 'Leer la respuesta completa',
+  estimate: 'Los resultados son estimaciones para adultos sin embarazo, basadas en los umbrales y fórmulas citados en cada página. El IMC no distingue músculo, hueso ni dónde se acumula la grasa, y no sustituye la opinión de un médico. Antes de cambiar su alimentación o su entrenamiento, y para cualquier niño, consulte a un profesional sanitario.',
+  langName: 'Español',
+};
+const ar: typeof en = {
+  updatedOn: 'رُوجع في', editorialPolicy: 'السياسة التحريرية', contactLabel: 'اتصل بنا', reviewedBy: 'إعداد',
+  skipToContent: 'انتقل إلى المحتوى', mainNav: 'القائمة الرئيسية', breadcrumbLabel: 'مسار التنقل', breadcrumbHome: 'الرئيسية', menuOpen: 'فتح القائمة',
+  faqTitle: 'أسئلة يطرحها الناس', relatedCalculators: 'احسب أيضًا', sourcesTitle: 'مصادر العتبات والمعادلات', writtenBy: 'إعداد',
+  asOf: 'العتبات المعمول بها في 2026', lastUpdated: 'روجع الموقع في',
+  footerValidated: 'المصادر: منظمة الصحة العالمية، NICE، وزارة الصحة اليابانية وJASSO، لجنة الصحة الوطنية الصينية، الجمعية الكورية لدراسة السمنة، إجماع الهند 2009، معادلات الوزن المثالي المنشورة',
+  footerBrowser: 'الحساب في متصفحك · لا يخرج شيء مما تكتبه من هذه الصفحة · بلا حساب',
+  footerDisclaimer: 'موقع مستقل تنشره شركة Radif Partners ومقرها فرنسا. ليس عيادة طبية ولا جهة صحية رسمية. مؤشر كتلة الجسم والوزن المثالي تقديرات إرشادية للفحص الأولي ولا تغني عن استشارة طبيب أو أخصائي تغذية.',
+  footerPopular: 'الأكثر استخدامًا',
+  notFound: 'هذه الصفحة غير موجودة. الحاسبة في الصفحة الرئيسية تقارن مؤشر كتلة جسمك بالعتبات الرسمية لثماني جهات جنبًا إلى جنب.',
+  readMore: 'اقرأ الجواب كاملًا',
+  estimate: 'النتائج تقديرات للبالغين من غير الحوامل، مبنية على العتبات والمعادلات المذكورة في كل صفحة. لا يميّز المؤشر العضلات والعظام ولا موضع الدهون، ولا يغني عن رأي الطبيب. قبل تغيير طعامك أو تمارينك، ولأي طفل، استشر طبيبًا.',
+  langName: 'العربية',
+};
+const ja: typeof en = {
+  updatedOn: '確認日', editorialPolicy: '編集方針', contactLabel: 'お問い合わせ', reviewedBy: '作成',
+  skipToContent: '本文へ移動', mainNav: 'メインメニュー', breadcrumbLabel: 'パンくずリスト', breadcrumbHome: 'ホーム', menuOpen: 'メニューを開く',
+  faqTitle: 'よくある質問', relatedCalculators: 'あわせて計算', sourcesTitle: '判定基準と計算式の出典', writtenBy: '作成',
+  asOf: '2026年に有効な判定基準', lastUpdated: 'サイト確認日',
+  footerValidated: '出典：WHO、英国NICE、厚生労働省・日本肥満学会、中国国家衛生健康委員会、韓国肥満学会、インドの2009年コンセンサス、公表された理想体重式',
+  footerBrowser: '計算はブラウザ内で完結 · 入力内容は送信されません · 登録不要',
+  footerDisclaimer: '本サイトはフランスに拠点を置くRadif Partnersが運営する独立サイトで、医療機関や公的機関ではありません。BMIと標準体重は健康状態をふるい分けるための目安であり、医師や管理栄養士の助言に代わるものではありません。',
+  footerPopular: 'よく使われるページ',
+  notFound: 'このページは存在しません。ホームの計算ツールでは、あなたのBMIを8つの機関の公式基準と並べて比べられます。',
+  readMore: '続きを読む',
+  estimate: '結果は妊娠していない成人を対象とした目安で、各ページに記載した判定基準と計算式にもとづきます。BMIは筋肉や骨、脂肪のつき方を区別できず、医師の判断に代わるものではありません。食事や運動を変える前に、また子どもについては必ず医師に相談してください。',
+  langName: '日本語',
+};
+export function t(lang: Locale) { return ({ en, es, ar, ja })[lang]; }

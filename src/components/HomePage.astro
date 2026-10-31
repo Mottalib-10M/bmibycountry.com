@@ -1,0 +1,58 @@
+---
+/**
+ * Home of one language: the comparator first (your BMI under eight norms), the folded answer, the cut-offs of every
+ * body in one table, the body, then the pages by subject. Text: src/content/<lang>/home.ts.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import Clamp from './Clamp.astro';
+import Tool from './Tool.astro';
+import Body from './Body.astro';
+import { HOME } from '../lib/pages';
+import { route, hasRoute, type Locale } from '../i18n/routes';
+import { GROUPS, label } from '../i18n/nav';
+import { helpers, sourceOf, cutTable } from '../lib/helpers';
+import { GUIDES } from '../lib/pages';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME[lang]!;
+const path = route('home', lang);
+const SRC = ['who-trs894', 'who-factsheet', 'who-asia-2004', 'nice-ng246', 'japan-mhlw-bmi', 'japan-dri-2025', 'china-wst428', 'korea-ksso-2022', 'india-2009', 'who-5-19', 'pai-2000', 'robinson-1983', 'miller-1983'];
+const sources = SRC.map((k) => sourceOf(k, lang));
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(x.faqs, lang)];
+const T = { cuts: { en: 'Every official cut-off in one table', es: 'Todos los umbrales oficiales en una tabla', ar: 'كل العتبات الرسمية في جدول واحد', ja: '各国の公式基準を一つの表に' }, pages: { en: 'Charts, groups and ideal weight', es: 'Tablas, grupos y peso ideal', ar: 'الجداول والفئات والوزن المثالي', ja: '表・対象別・標準体重' }, cap: { en: 'BMI bands in kg/m², as each body publishes them.', es: 'Tramos de IMC en kg/m², tal como los publica cada organismo.', ar: 'فئات المؤشر بوحدة كغ/م² كما تنشرها كل جهة.', ja: '各機関が公表しているBMIの区分（kg/m²）。' } };
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
+  <header class="mb-4">
+    <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+    <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
+  </header>
+  <div data-outil data-chrome><Tool kind="bmi" arg={x.toolArg} idPrefix="home" lang={lang} /></div>
+  <p class="mt-3 text-sm text-navy-600">{x.trust} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
+
+  <Clamp text={x.resume} lang={lang} id="clamp-home" class="my-8" />
+
+  <section class="my-10">
+    <h2 class="font-serif text-2xl font-bold text-navy-900">{T.cuts[lang]}</h2>
+    <Fragment set:html={cutTable(lang, undefined, T.cap[lang])} />
+  </section>
+
+  <Body html={x.body(helpers(lang))} path={path} lang={lang} />
+
+  <section class="mt-10" data-chrome>
+    <h2 class="font-serif text-2xl font-bold text-navy-900">{T.pages[lang]}</h2>
+    <div class="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-3">
+      {GROUPS.map((g) => {
+        const list = GUIDES.filter((p) => p.group === g.id && hasRoute(p.id, lang));
+        return list.length > 0 && (
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-navy-600">{g.long[lang]}</h3>
+            <ul class="mt-2 divide-y divide-navy-100 text-sm">
+              {list.map((p) => <li class="py-2"><a href={route(p.id, lang)} class="font-medium text-accent-700 underline-offset-2 hover:underline">{p[lang]!.nav}</a><span class="block text-navy-600">{p[lang]!.card}</span></li>)}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,21 @@
+{
+ "name": "BMI by Country",
+ "short_name": "BMI by Country",
+ "description": "BMI selon les seuils officiels de chaque pays (OMS, Asie, Chine, Japon, Corée, Inde, NICE) et poids idéal par formule, en anglais, espagnol, arabe et japonais.",
+ "start_url": "/en/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1D4F7A",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

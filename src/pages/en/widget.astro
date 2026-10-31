@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { breadcrumbSchema } from '../../lib/seo';
+const lang = 'en';
+const frame = (p: string, t: string) => `<iframe src="${SITE_URL}/embed/${p}/" title="${t}" width="100%" height="1150" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
+const codes = [['In English', frame('bmi', 'BMI by country calculator')], ['In Spanish', frame('bmi-es', 'Calculadora de IMC por país')], ['In Arabic', frame('bmi-ar', 'حاسبة مؤشر كتلة الجسم حسب البلد')], ['In Japanese', frame('bmi-ja', '国別BMI計算')]];
+---
+<PageLayout title="Embed the BMI by country calculator on your own website" description="Clinics, schools and community sites can embed the BMI comparator, in English, Spanish, Arabic or Japanese, with one line. Every official cut-off; no cookie set." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Embed the calculator', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Embed the calculator' }]} showAuthor={false}>
+  <header class="mb-6">
+    <h1 class="font-serif text-3xl font-bold text-navy-900 md:text-4xl">Embed the BMI calculator on your site</h1>
+    <p class="mt-3 text-lg text-navy-700">One line of code. The frame shows the reader’s BMI under eight official scales and their healthy weight range.</p>
+  </header>
+  <div class="prose prose-slate max-w-none">
+    <p>Conditions: keep the credit line under the frame visible, do not change the frame, and do not place it next to an advert for a diet, a supplement or a weight-loss service, so that readers do not take it for part of an offer. The frame sets no cookie and sends us nothing about your readers. Questions go through the <a href={route('contact', lang)}>contact page</a>.</p>
+    {codes.map(([t, c]) => (<><h2>{t}</h2><pre class="overflow-x-auto rounded-lg bg-navy-900 p-4 text-sm text-white" dir="ltr"><code>{c}</code></pre></>))}
+  </div>
+  <div class="mt-8 overflow-hidden rounded-xl border border-navy-200">
+    <iframe src="/embed/bmi/" title="BMI by country calculator" width="100%" height="1150" style="border:0" loading="lazy"></iframe>
+  </div>
+</PageLayout>
