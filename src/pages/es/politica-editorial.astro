@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, REVIEW_CYCLE_MONTHS } from '../../data/site-config';
+const lang = 'es';
+---
+<PageLayout title="Política editorial de BMI by Country: fuentes, cifras y correcciones" description="Cómo redacta BMI by Country sus páginas: OMS, ministerios y sociedades de obesidad, cada umbral leído de un único archivo y cada límite del IMC explicado." lang={lang} noindex={true} breadcrumbs={[{ label: 'Política editorial' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Política editorial</h1>
+    <h2>Qué cuenta como fuente</h2>
+    <p>La Organización Mundial de la Salud; los ministerios y agencias nacionales de salud (el Ministerio de Sanidad, Trabajo y Bienestar de Japón, la Comisión Nacional de Salud de China); los organismos nacionales que elaboran guías clínicas (el NICE en el Reino Unido); las sociedades nacionales de obesidad cuando el ministerio se apoya en su clasificación (la JASSO en Japón, la KSSO en Corea); los consensos publicados en revistas con revisión por pares (India, 2009); y los artículos originales de las ecuaciones de peso ideal. Los blogs de salud, las aplicaciones de fitness y las calculadoras comerciales se leen para saber qué pregunta la gente, nunca como fuente de una cifra.</p>
+    <h2>Cómo llega una cifra a una página</h2>
+    <p>Ningún umbral se escribe a mano en el texto. Un único archivo de datos contiene cada umbral, coeficiente y tabla de crecimiento con su fuente y la fecha en que se consultó; las calculadoras y las páginas leen ese archivo. Las pruebas comprueban cada umbral en su límite, cada fórmula de peso ideal frente a sus coeficientes publicados y las curvas de crecimiento de la OMS frente a las tablas de la OMS, mes a mes; si algo se desvía, el sitio no se publica.</p>
+    <h2>Contenido de salud</h2>
+    <p>El IMC es una medida de cribado. Cada página dice lo que no puede ver (músculo, hueso, dónde está la grasa, embarazo) y remite al lector a su médico para cualquier decisión. No escribimos metas de pérdida de peso, dietas ni planes de ejercicio, y no presentamos ninguna categoría como un diagnóstico.</p>
+    <h2>Independencia</h2>
+    <p>{AUTHOR_NAME} no recibe nada de clínicas, programas de adelgazamiento, laboratorios ni fabricantes de suplementos o medicamentos, y no enlaza a ninguno de ellos. Hoy no hay publicidad; si algún día se añade, irá señalada y nunca procederá de un producto para adelgazar.</p>
+    <h2>Revisión y correcciones</h2>
+    <p>El sitio se revisa al menos cada {REVIEW_CYCLE_MONTHS} meses y cada vez que uno de los organismos citados publica una nueva guía. Un error comunicado se comprueba con la fuente y, una vez corregido, actualiza la fecha que muestra la página. Escriba a través de la <a href={route('contact', lang)}>página de contacto</a>; los cálculos se explican en la <a href={route('method', lang)}>página de método</a>.</p>
+  </div>
+</PageLayout>

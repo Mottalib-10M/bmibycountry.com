@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { helpers } from '../../lib/helpers';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'ja';
+const h = helpers(lang);
+const path = route('about', lang);
+const title = 'BMI by Countryについて 2026｜運営者と制作の目的';
+const description = 'BMI by Countryは、フランスの独立系企業Radif Partnersが運営しています。医療機関でもダイエット商品の販売者でもなく、すべての基準をWHOと各国の公的機関の出典にたどれるようにしています。';
+const nNorms = h.NORM_ORDER.length;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'ホーム', path: route('home', lang) }, { name: 'このサイトについて', path }])]} breadcrumbs={[{ label: 'このサイトについて' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>このサイトについて</h1>
+    <p>{AUTHOR_DESC.ja}</p>
+    <h2>なぜ作ったのか</h2>
+    <p>多くのBMI計算ツールは、一つの判定だけを表示して終わります。その判定はたいてい2000年に世界向けに作られたWHOの基準で、多くの人には合っていますが、すべての人に合うわけではありません。日本肥満学会の基準ではBMI 26はすでに肥満（1度）ですが、WHOの基準では過体重です。ロンドンに住むアジア系の人がBMI 24なら、英国NICEは過体重と判定し、中国の医師も24を過体重と呼びます。一般的な計算ツールは、そのどれにも「普通」と答えてしまいます。</p>
+    <p>本サイトは{nNorms}つの基準を並べ、あなたの国の医療機関がどの基準を使っているかを示し、それぞれがあなたの身長で何キログラムにあたるかを表示します。さらに、日本の標準体重（BMI 22）、海外の病院で薬の量を決めるのに今も使われる四つの理想体重の式、そして10歳の子どもに大人の基準を当てはめてしまわないよう、WHOの子どもの成長基準も備えています。</p>
+    <h2>運営者</h2>
+    <p>本サイトは、公表されたルールにもとづく計算ツールを制作するフランスの企業、{AUTHOR_NAME}が運営しています。医療機関、検査機関、保健当局ではなく、医師が監修しているわけでもなく、診断も行いません。ダイエット、サプリメント、プログラム、相談サービスを販売することはなく、紹介先の提携企業もありません。</p>
+    <LegalIdentity lang={lang} />
+    <h2>よりどころにしている資料</h2>
+    <p>2000年のWHO技術報告書と2004年のアジアの集団に関するWHO専門家協議、英国NICEガイドラインNG246、厚生労働省と日本肥満学会、厚生労働省「日本人の食事摂取基準（2025年版）」、中国の衛生業界標準WS/T 428-2013、韓国肥満学会の2022年ガイドライン、2009年のアジア系インド人のためのコンセンサス声明、5〜19歳を対象とした2007年のWHO成長基準、そしてDevine、Robinson、Miller、Hamwiの各式の元になった論文です。各ページには、そのページで使った出典を載せています。</p>
+    <h2>扱っていないこと</h2>
+    <p>妊娠中の人、5歳未満の子ども、筋肉量の非常に多いスポーツ選手、手足を切断した人には、BMIはうまく当てはまりません。本サイトはそれを隠さずに伝えます。BMIから体脂肪率を推定することも、減量の目標を決めることもしません。それぞれのルールと出典は<a href={route('method', lang)}>計算方法</a>に、誤りの訂正の仕方は<a href={route('editorial', lang)}>編集方針</a>にまとめています。</p>
+    <h2>お問い合わせ</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>（訂正や出典についてのご連絡）。基準や計算式についての質問にはお答えしますが、ご自身の健康についての質問にはお答えできません。それは主治医にご相談ください。</p>
+  </article>
+</PageLayout>

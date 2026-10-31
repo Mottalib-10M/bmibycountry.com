@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'ja';
+const path = route('contact', lang);
+const description = 'BMI by Countryの運営者へのご連絡は、基準・計算式・出典についてメールでお寄せください。ご自身の健康や体重についてのご相談にはお答えできません。';
+---
+<PageLayout title="お問い合わせ｜BMI by Country（基準や計算式の訂正）" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'お問い合わせ', description, path, lang })]} breadcrumbs={[{ label: 'お問い合わせ' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>お問い合わせ</h1>
+    <p>メール：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>。お問い合わせフォームやメールマガジンはありません。本サイトは何も販売していないので、メールアドレスを保管する理由がないためです。</p>
+    <h2>役に立つご連絡</h2>
+    <ul>
+      <li>各国の機関がBMIの基準を変更した場合の、新しい文書へのリンク。</li>
+      <li>ページに書かれた基準が、引用している出典と異なる場合の、該当箇所。</li>
+      <li>計算結果がおかしいと思われる場合の、入力した身長、体重、年齢、設定。</li>
+      <li>医療機関、学校、地域のサイトへの計算ツールの埋め込み：コードは<a href={route('widget', lang)}>埋め込みページ</a>にあります。</li>
+    </ul>
+    <h2>お答えできないこと</h2>
+    <p>ご自身の健康状態、お子さんの成長、減量の計画を評価することはできません。また、特定の商品や医療機関をおすすめすることもありません。医師、看護師、管理栄養士にご相談ください。</p>
+    <h2>運営者</h2>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>

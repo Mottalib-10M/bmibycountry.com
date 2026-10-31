@@ -1,0 +1,33 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ja';
+const title = `クッキーについて｜${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Google Analyticsのアクセス解析用クッキーのみを使用：名前、目的、最長13か月の有効期間、提供者、拒否の方法。' : '本サイトはクッキーを使いません。入力した内容はブラウザ内にとどまり、端末には何も保存されません。';
+---
+{/* Version japonaise des pages générées par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17) :
+     même logique GA4_ID / CLARITY_ID que la version anglaise. */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'クッキー' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>クッキーについて</h1>
+    {GA4_ID ? (<>
+    <p>本サイトが設定するのは、Google Analyticsのアクセス解析用クッキーだけです。広告用クッキーやソーシャルメディアのクッキーは使いません。データの取り扱いの詳細は<a href={route('privacy', lang)}>プライバシーポリシー</a>にあります。</p>
+    <h2>設定するクッキー</h2>
+    <table><thead><tr><th>名前</th><th>提供者</th><th>目的</th><th>有効期間</th></tr></thead><tbody>
+    <tr><td><code>_ga</code></td><td>Google Analytics</td><td>ランダムな識別子で訪問者を区別する</td><td>最長13か月（390日）</td></tr>
+    <tr><td><code>_ga_{GA4_ID.replace('G-', '')}</code></td><td>Google Analytics</td><td>現在の訪問の状態を保つ</td><td>最長13か月（390日）</td></tr>
+    </tbody></table>
+    <p>この有効期間は訪問のたびに延長されません。Googleの初期設定は2年ですが、本サイトでは短くしています。目的：アクセス解析（閲覧ページ、参照元、端末、おおよその国）。IPアドレスは匿名化され、Google Analytics 4はそれを記録・保存しません。広告も広告用の共有もなく、広告用ストレージ、広告のパーソナライズ、Googleシグナルは無効にしています。</p>
+    <p>提供者：Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland。データは、EU・米国データプライバシー枠組みと欧州委員会の標準契約条項にもとづき、米国のGoogle LLCに移転されることがあります。Googleでの保存期間：14か月。法的根拠：運営者の正当な利益（GDPR第6条第1項(f)）。</p>
+    <h2>クッキーを拒否するには</h2>
+    <p>ブラウザの設定でクッキーをブロックまたは削除するか、<a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google アナリティクス オプトアウト アドオン</a>をインストールしてください。サイトと計算ツールはそのまま同じように使えます。</p>
+    </>) : (<>
+    <p>本サイトは<strong>クッキー（cookie）を設定しません</strong>。クッキーは不使用です。データの取り扱いの詳細は<a href={route('privacy', lang)}>プライバシーポリシー</a>にあります。</p>
+    </>)}
+    {CLARITY_ID && (<><h2>Microsoft Clarity（クッキーなし）</h2><p>ページの安定性は、クッキーを使わないモードのMicrosoft Clarityで監視しています。Clarityはクッキーを設定せず、ページの表示ごとに使い捨ての識別子を使い、ページの内容と入力値は伏せられます。<code>clarity.ms</code>をブロックすると停止します。</p></>)}
+    <h2>入力した内容</h2>
+    <p>計算はお使いのブラウザの中で行われます。入力した内容はどのサーバーにも送られず、ページを閉じると消えます。</p>
+    <p>ご質問：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>。最終更新日：{LAST_UPDATED}。</p>
+  </div>
+</PageLayout>

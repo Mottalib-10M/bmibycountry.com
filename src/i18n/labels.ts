@@ -21,7 +21,7 @@ export const NORM_NAME: Record<NormId, L4> = {
 export const NORM_SHORT: Record<NormId, L4> = {
   who: { en: 'WHO', es: 'OMS', ar: 'الصحة العالمية', ja: 'WHO' },
   nice: { en: 'NICE', es: 'NICE', ar: 'NICE', ja: 'NICE' },
-  niceLower: { en: 'NICE lower', es: 'NICE reducido', ar: 'NICE المخفّض', ja: 'NICE（低め）' },
+  niceLower: { en: 'NICE lower', es: 'NICE umbral bajo', ar: 'NICE المخفّض', ja: 'NICE（低め）' },
   whoAsia: { en: 'WHO Asia', es: 'OMS Asia', ar: 'الصحة العالمية لآسيا', ja: 'WHOアジア' },
   japan: { en: 'Japan', es: 'Japón', ar: 'اليابان', ja: '日本' },
   china: { en: 'China', es: 'China', ar: 'الصين', ja: '中国' },
@@ -52,7 +52,7 @@ const CLS_OVERRIDE: Partial<Record<NormId, Partial<Record<Cls, L4>>>> = {
     ob3: { en: 'High risk (37.5 point)', es: 'Riesgo alto (punto 37,5)', ar: 'خطر عالٍ (نقطة 37.5)', ja: '高リスク（37.5の区分）' },
   },
   korea: { over: { en: 'Pre-obesity', es: 'Preobesidad', ar: 'ما قبل السمنة', ja: '肥満前段階' } },
-  japan: { under: { en: 'Low weight', es: 'Bajo peso', ar: 'وزن منخفض', ja: '低体重' } },
+  japan: { under: { en: 'Low weight', es: 'Bajo peso', ar: 'وزن منخفض', ja: '低体重（やせ）' } },
 };
 export const clsName = (n: NormId, c: Cls, lang: Lang) => CLS_OVERRIDE[n]?.[c]?.[lang] ?? CLS[c][lang];
 export const genericCls = (c: Cls, lang: Lang) => CLS[c][lang];
@@ -60,7 +60,7 @@ export const genericCls = (c: Cls, lang: Lang) => CLS[c][lang];
 export const ORIGIN_NAME: Record<Origin, L4> = {
   global: { en: 'Anywhere (WHO)', es: 'Cualquier país (OMS)', ar: 'أي بلد (منظمة الصحة العالمية)', ja: '指定なし（WHO）' },
   uk: { en: 'UK, white European background', es: 'Reino Unido, origen europeo blanco', ar: 'المملكة المتحدة، أصل أوروبي أبيض', ja: '英国（欧州系）' },
-  ukLower: { en: 'UK, Asian, Black or Middle Eastern background', es: 'Reino Unido, origen asiático, negro u Oriente Medio', ar: 'المملكة المتحدة، أصل آسيوي أو أفريقي أو شرق أوسطي', ja: '英国（アジア系・アフリカ系・中東系）' },
+  ukLower: { en: 'UK, Asian, Black or Middle Eastern background', es: 'Reino Unido, origen asiático, negro o de Oriente Medio', ar: 'المملكة المتحدة، أصل آسيوي أو أفريقي أو شرق أوسطي', ja: '英国（アジア系・アフリカ系・中東系）' },
   japan: { en: 'Japan', es: 'Japón', ar: 'اليابان', ja: '日本' },
   china: { en: 'China', es: 'China', ar: 'الصين', ja: '中国' },
   korea: { en: 'South Korea', es: 'Corea del Sur', ar: 'كوريا الجنوبية', ja: '韓国' },

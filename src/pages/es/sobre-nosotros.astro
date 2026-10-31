@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { helpers } from '../../lib/helpers';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'es';
+const h = helpers(lang);
+const path = route('about', lang);
+const title = 'Sobre BMI by Country 2026: quién publica el sitio y por qué';
+const description = 'BMI by Country lo publica Radif Partners, editor independiente en Francia: sin clínica ni dietas que vender, cada umbral sale de la OMS o de un ministerio.';
+const nNorms = h.NORM_ORDER.length;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Sobre nosotros', path }])]} breadcrumbs={[{ label: 'Sobre nosotros' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Sobre este sitio</h1>
+    <p>{AUTHOR_DESC.es}</p>
+    <h2>Por qué existe</h2>
+    <p>La mayoría de las calculadoras de IMC dan un veredicto y se detienen. Ese veredicto es el de la escala de la OMS, escrita para todo el mundo en el año 2000; es la escala correcta para muchos lectores, entre ellos casi todos los de España y América Latina, pero no para todos. Un hombre de Osaka con un IMC de 26 ya está en el primer grado de obesidad según la guía japonesa; una mujer de Londres de familia pakistaní con un IMC de 24 tiene sobrepeso para el instituto británico NICE; un médico de Pekín también llama sobrepeso a 24. Una calculadora genérica les diría a los tres «normal».</p>
+    <p>Este sitio pone las {nNorms} escalas una al lado de otra, indica cuál usa el servicio de salud de cada país y muestra el peso que cada una supone a su estatura. Añade las cuatro ecuaciones de peso ideal que los hospitales siguen usando para dosificar medicamentos y las curvas de crecimiento de la OMS para niños, para que nadie aplique un umbral de adulto a un niño de diez años.</p>
+    <h2>Quién lo publica</h2>
+    <p>El sitio lo publica {AUTHOR_NAME}, una empresa con sede en Francia que crea calculadoras a partir de reglas publicadas. No es una clínica, ni un laboratorio, ni una autoridad sanitaria; ningún médico firma las páginas y no emite diagnósticos. No vende dietas, suplementos, programas ni consultas, y no tiene socios a los que derivarle.</p>
+    <LegalIdentity lang={lang} />
+    <h2>En qué se apoya</h2>
+    <p>El informe técnico de la OMS del año 2000 y la consulta de expertos de la OMS de 2004 sobre las poblaciones asiáticas; la guía NG246 del NICE; el Ministerio de Sanidad, Trabajo y Bienestar de Japón y la Sociedad Japonesa para el Estudio de la Obesidad; la norma sanitaria china WS/T 428-2013; la guía de 2022 de la Sociedad Coreana para el Estudio de la Obesidad; el consenso de 2009 para la población india; la referencia de crecimiento de la OMS de 2007 para los 5 a 19 años; y los artículos publicados que dieron origen a las ecuaciones de Devine, Robinson, Miller y Hamwi. Cada página enumera las fuentes que utiliza.</p>
+    <h2>Lo que deja fuera</h2>
+    <p>El embarazo, los niños menores de cinco años, los deportistas muy musculosos y las personas con una amputación no quedan bien servidos por el IMC, y el sitio lo dice en lugar de fingir. No estima la grasa corporal a partir del IMC ni fija metas de pérdida de peso. La <a href={route('method', lang)}>página de método</a> enumera cada regla con su fuente; la <a href={route('editorial', lang)}>política editorial</a> explica cómo se corrigen los errores.</p>
+    <h2>Contacto</h2>
+    <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, para correcciones y fuentes. Respondemos a preguntas sobre un umbral o una fórmula, no sobre su salud, que es asunto de su médico.</p>
+  </article>
+</PageLayout>

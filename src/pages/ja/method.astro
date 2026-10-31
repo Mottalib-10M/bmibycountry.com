@@ -1,0 +1,64 @@
+---
+/** Method: every rule, every formula, the data, the tests, the limits. Figures from the kit. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { helpers } from '../../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../../lib/seo';
+const lang = 'ja';
+const h = helpers(lang);
+const path = route('method', lang);
+const title = 'BMIの計算方法 2026｜判定基準、標準体重、計算式とテスト';
+const description = '2026年版のBMI・標準体重計算ツールのしくみ：八つの公的基準、小数第1位での判定、BMI 22の標準体重、Devine・Robinson・Miller・Hamwiの式、WHO成長曲線。';
+const P = h.P;
+const ex = { kg: 70, cm: 170 };
+const exB = h.bmi(ex.kg, ex.cm);
+const id = h.ideal('m', 175);
+const jt = h.japanTarget(70)!;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: '計算方法', description, path, lang }), breadcrumbSchema([{ name: 'ホーム', path: route('home', lang) }, { name: '計算方法', path }])]} breadcrumbs={[{ label: '計算方法' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>計算ツールのしくみ</h1>
+    <p>すべての計算ツールはお使いのブラウザの中で動き、三つの小さな計算エンジンと、{P.year}年の基準値、係数、成長基準の表を出典つきでまとめた一つのデータファイルを使います。出典は{h.day(P.retrieved_at)}に確認しました。入力した値はどこにも送られません。</p>
+
+    <h2>1. BMI（体格指数）</h2>
+    <p>BMIは体重（kg）を身長（m）の2乗で割った値です。ポンドやフィートで入力した場合は先に換算します（1ポンド＝{P.ideal.lbKg}kg、1インチ＝{P.ideal.inchCm}cm）。例：身長{h.cm(ex.cm)}・体重{h.kg(ex.kg)}ならBMIは{h.b1(exB)}です。BMIは小数第1位に四捨五入してから区分に当てはめるので、表示される数字と判定は必ず一致します。{h.b1(25)}と表示されるBMIが、25未満を普通体重とする基準で普通体重と判定されることはありません。同じ理由で、ある身長での体重の範囲は、BMIがその区分内に表示される最も軽い体重と最も重い体重で示しています。</p>
+
+    <h2>2. 八つの判定基準</h2>
+    <p>それぞれの基準は、公表している機関の文書から読み取った区分とその上限の一覧です。</p>
+    <Fragment set:html={h.cutTable()} />
+    <ul>
+      <li><strong>{h.norm('japan')}</strong>：<Fragment set:html={h.src('japan-mhlw-bmi', '厚生労働省 e-ヘルスネット')} />に掲載されている日本肥満学会の肥満度分類。過体重の区分はなく、25から肥満（1度）です。</li>
+      <li><strong>{h.norm('who')}</strong>：<Fragment set:html={h.src('who-trs894', 'WHO技術報告書シリーズ894')} />。<Fragment set:html={h.src('who-factsheet', 'WHOファクトシート')} />でも確認しています。</li>
+      <li><strong>{h.norm('whoAsia')}</strong>：<Fragment set:html={h.src('who-asia-2004', '2004年にThe Lancetに掲載されたWHO専門家協議')} />。国際的な区分を残したうえで、23、27.5、32.5、37.5に公衆衛生上の目安を加えています。</li>
+      <li><strong>{h.norm('nice')}</strong>と<strong>{h.norm('niceLower')}</strong>：<Fragment set:html={h.src('nice-ng246', 'NICEガイドラインNG246、勧告1.9.10〜1.9.14')} />。南アジア系、中国系、その他のアジア系、中東系、アフリカ系、アフリカ・カリブ系の人では、過体重は23から、肥満は27.5からです。</li>
+      <li><strong>{h.norm('china')}</strong>：国家衛生健康委員会の<Fragment set:html={h.src('china-wst428', '衛生業界標準WS/T 428-2013')} />。</li>
+      <li><strong>{h.norm('korea')}</strong>：<Fragment set:html={h.src('korea-ksso-2022', '韓国肥満学会の2022年ガイドライン')} />。</li>
+      <li><strong>{h.norm('india')}</strong>：<Fragment set:html={h.src('india-2009', '2009年のアジア系インド人のためのコンセンサス声明')} />。</li>
+    </ul>
+    <p>選んだ国やルーツによって変わるのは、最初に表示する基準だけです。比較表には常に八つすべてが表示されます。日本語版では、初期設定で日本の基準を先頭に表示します。</p>
+
+    <h2>3. 標準体重と年齢</h2>
+    <p>標準体重は、身長（m）の2乗に{P.japanStandardBmi.value}をかけた体重です。成人の判定基準は{P.child.adultFromYears}歳から使います。日本は<Fragment set:html={h.src('japan-dri-2025', '日本人の食事摂取基準（2025年版）')} />で年齢ごとに目標とするBMIを示しており、70歳では{h.dec(jt.min, 1)}〜{h.dec(jt.max, 1)}です。英国NICEは、筋肉が減る{P.niceOlderAge.from}歳以上ではBMIの信頼性が下がるとしています。計算ツールはそのことを表示しますが、境目そのものは動かしません。境目を年齢で動かしている国の基準がないためです。</p>
+
+    <h2>4. 子どもと10代</h2>
+    <p>5〜19歳では、BMIを子どもの性別と月齢に合わせて<Fragment set:html={h.src('who-5-19', 'WHO成長基準2007')} />と比べます。エンジンはWHOが公表しているLMS法、z = ((BMI ÷ M)<sup>L</sup> − 1) ÷ (L × S) を使い、±3SDを超える範囲ではWHOの調整を行います。−2SD未満をやせ、+1SD超を過体重、+2SD超を肥満とし、これはWHOがこの年齢層に示している境目です。日本の学校健診で使われる肥満度（身長別標準体重との比較）は計算していません。5歳未満にはWHOは別の基準を使っており、本サイトの対象外です。</p>
+
+    <h2>5. 理想体重の式</h2>
+    <p>四つの式は、5フィートでの基礎体重に、それを超える1インチごとに一定の重さを足します。係数は<Fragment set:html={h.src('pai-2000', 'Pai・Paloucek（2000年）')} />、<Fragment set:html={h.src('robinson-1983', 'Robinsonら（1983年）')} />、<Fragment set:html={h.src('miller-1983', 'Millerら（1983年）')} />から取っています。身長{h.cm(175)}の男性では{h.wRange(id.min, id.max)}、BMI {P.japanStandardBmi.value}の標準体重は{h.kg(id.standard22)}です。5フィート未満は式の想定外なので、計算ツールは線を延長して計算し、その旨を表示します。</p>
+    <ul>
+      {h.FORMULA_IDS.map((f) => { const s = P.ideal.formulas[f]; return <li><strong>{h.formula(f)}</strong>：男性 {s.m[0]}{s.unit} ＋ 1インチごとに{s.m[1]}{s.unit}、女性 {s.f[0]}{s.unit} ＋ 1インチごとに{s.f[1]}{s.unit}。</li>; })}
+    </ul>
+
+    <h2>6. テスト</h2>
+    <p>更新のたびに、すべての基準のすべての境目をその前後で確認し、身長140〜210cmの各身長で普通体重の範囲が判定と一致するか、各理想体重の式が公表された係数どおりか、L・M・Sから組み立て直したWHO曲線がWHOの表と月齢ごとに一致するかをテストしています。一つでも失敗すれば、サイトは更新されません。</p>
+
+    <h2>7. 扱っていないこと</h2>
+    <ul>
+      <li>妊娠中・授乳中の人、5歳未満の子ども、手足を切断した人。</li>
+      <li>体脂肪率：BMIはそれを測らず、本サイトも推定しません。</li>
+      <li>スポーツ選手の筋肉量、加齢による身長の低下。</li>
+      <li>減量や増量の目標：それは医師と一緒に決めることです。</li>
+    </ul>
+    <p>訂正のご連絡は<a href={route('contact', lang)}>お問い合わせ</a>へ。ここに示すのは公表されたルールにもとづく計算であり、診断ではありません。</p>
+  </article>
+</PageLayout>

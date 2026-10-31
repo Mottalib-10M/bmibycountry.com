@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'ar';
+const path = route('contact', lang);
+const description = 'راسل ناشر موقع مؤشر كتلة الجسم حسب البلد بشأن حد أو معادلة أو مصدر. التواصل بالبريد الإلكتروني فقط، ولا نستطيع الإجابة عن أسئلة تخص صحتك أو وزنك الشخصي.';
+---
+<PageLayout title="التواصل مع موقع مؤشر كتلة الجسم حسب البلد: تصحيح حد أو مصدر" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'التواصل', description, path, lang })]} breadcrumbs={[{ label: 'التواصل' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>التواصل</h1>
+    <p>بالبريد الإلكتروني: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. لا يوجد نموذج ولا نشرة بريدية: الموقع لا يبيع شيئًا، فلا سبب لديه للاحتفاظ بالعناوين.</p>
+    <h2>رسائل تفيدنا</h2>
+    <ul>
+      <li>جهة وطنية غيّرت حدود مؤشر كتلة الجسم، مع رابط النص الجديد.</li>
+      <li>صفحة تذكر حدًا يختلف عن المصدر الذي تستشهد به، مع الفقرة المعنية.</li>
+      <li>نتيجة تبدو خاطئة، مع الطول والوزن والعمر والإعدادات التي أدخلتها.</li>
+      <li>تضمين الحاسبة في موقع عيادة أو مدرسة أو جمعية: الشيفرة في <a href={route('widget', lang)}>صفحة التضمين</a>.</li>
+    </ul>
+    <h2>ما لا نستطيع فعله</h2>
+    <p>لا نستطيع تقييم صحتك، ولا نمو طفلك، ولا خطة لإنقاص الوزن، ولا نوصي بأي منتج أو مختص. يستطيع ذلك طبيبك أو الممرض أو أخصائي تغذية معتمد.</p>
+    <h2>الناشر</h2>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>

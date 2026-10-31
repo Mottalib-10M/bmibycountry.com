@@ -18,7 +18,7 @@ export function Rows({ rows, total }: { rows: Array<[string, string, number?]>; 
   return (
     <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-accent-100">
       {rows.map(([l, v, w]) => (
-        <tr key={l}><td className="py-1.5 pe-3 text-navy-700">{l}{w !== undefined && w > 0 && <span aria-hidden="true" className="mt-1 block h-1 rounded bg-accent-500/70" style={{ width: `${Math.max(3, (w / max) * 100)}%` }} />}</td><td className="tabular-nums py-1.5 text-end align-top text-navy-900"><bdi>{v}</bdi></td></tr>
+        <tr key={l}><td className="py-1.5 pe-3 text-navy-700">{l}{w !== undefined && w > 0 && <span aria-hidden="true" className="mt-1 block h-1 rounded bg-accent-500/70" style={{ width: `${Math.max(3, (w / max) * 100)}%` }} />}</td><td className={`tabular-nums py-1.5 text-end align-top text-navy-900 ${String(v).length <= 16 ? 'whitespace-nowrap' : ''}`}><bdi>{v}</bdi></td></tr>
       ))}
       {total && <tr><td className="pt-2 font-semibold text-navy-900">{total[0]}</td><td className="tabular-nums pt-2 text-end font-semibold text-navy-900"><bdi>{total[1]}</bdi></td></tr>}
     </tbody></table>

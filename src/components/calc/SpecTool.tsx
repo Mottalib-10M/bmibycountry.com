@@ -68,7 +68,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
           <table className="w-full text-sm">
             {out.table.caption && <caption className="mb-2 text-start text-sm text-navy-700">{out.table.caption}</caption>}
             <thead><tr>{out.table.headers.map((h, i) => <th key={h} scope="col" className={`border-b border-navy-200 px-2 py-1.5 font-semibold text-navy-900 ${out.table!.align?.[i] === 'r' ? 'text-end' : 'text-start'}`}>{h}</th>)}</tr></thead>
-            <tbody>{out.table.rows.map((r, k) => <tr key={k}>{r.map((c, i) => <td key={i} className={`tabular-nums border-b border-navy-100 px-2 py-1.5 text-navy-800 ${out.table!.align?.[i] === 'r' ? 'text-end' : 'text-start'}`}>{c}</td>)}</tr>)}</tbody>
+            <tbody>{out.table.rows.map((r, k) => <tr key={k}>{r.map((c, i) => <td key={i} className={`tabular-nums border-b border-navy-100 px-2 py-1.5 text-navy-800 ${out.table!.align?.[i] === 'r' ? 'text-end whitespace-nowrap' : 'text-start'}`}>{c}</td>)}</tr>)}</tbody>
           </table>
         </div>
       )}

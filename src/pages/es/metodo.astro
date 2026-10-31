@@ -1,0 +1,64 @@
+---
+/** Método: cada regla, cada fórmula, los datos, las pruebas, los límites. Cifras del kit. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { helpers } from '../../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../../lib/seo';
+const lang = 'es';
+const h = helpers(lang);
+const path = route('method', lang);
+const title = 'Método de cálculo del IMC 2026: umbrales, fórmulas y pruebas';
+const description = 'Cómo funcionan las calculadoras de IMC y peso ideal de 2026: las ocho escalas oficiales, el redondeo a un decimal, Devine, Robinson, Miller, Hamwi y curvas OMS.';
+const P = h.P;
+const ex = { kg: 70, cm: 170 };
+const exB = h.bmi(ex.kg, ex.cm);
+const id = h.ideal('m', 175);
+const jt = h.japanTarget(70)!;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Cómo calculamos', description, path, lang }), breadcrumbSchema([{ name: 'Inicio', path: route('home', lang) }, { name: 'Cómo calculamos', path }])]} breadcrumbs={[{ label: 'Cómo calculamos' }]}>
+  <article class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Cómo funcionan las calculadoras</h1>
+    <p>Todas las calculadoras se ejecutan en su navegador sobre tres pequeños motores y un archivo de datos que contiene los umbrales, coeficientes y tablas de crecimiento de {P.year}, cada uno con su fuente. Las fuentes se consultaron el {h.day(P.retrieved_at)}. Nada de lo que escribe se envía a ningún sitio.</p>
+
+    <h2>1. Índice de masa corporal</h2>
+    <p>El IMC es el peso en kilogramos dividido por el cuadrado de la estatura en metros. Las libras y los pies se convierten antes (1 lb = {h.dec(P.ideal.lbKg, 4)} kg, 1 pulgada = {h.dec(P.ideal.inchCm, 2)} cm). Ejemplo: {h.kg(ex.kg)} con {h.cm(ex.cm)} dan {h.b1(exB)}. El IMC se redondea a un decimal antes de asignarlo a una franja, de modo que la cifra mostrada y la categoría siempre coinciden: un IMC que se muestra como {h.b1(25)} nunca se llamará peso normal en una escala cuya franja normal termina por debajo de 25. Por la misma razón, los rangos de peso que se dan para una estatura son el peso más bajo y el más alto cuyo IMC redondeado cae dentro de la franja.</p>
+
+    <h2>2. Las ocho escalas</h2>
+    <p>Cada escala es una lista de franjas con sus límites superiores, tomados del organismo que la publica:</p>
+    <Fragment set:html={h.cutTable()} />
+    <ul>
+      <li><strong>{h.norm('who')}</strong>: <Fragment set:html={h.src('who-trs894', 'serie de informes técnicos 894 de la OMS')} />, confirmada por la <Fragment set:html={h.src('who-factsheet', 'nota descriptiva de la OMS')} />. Es la escala que se aplica en España y en América Latina.</li>
+      <li><strong>{h.norm('whoAsia')}</strong>: la <Fragment set:html={h.src('who-asia-2004', 'consulta de expertos de la OMS publicada en The Lancet en 2004')} />, que mantuvo las franjas internacionales y añadió puntos de acción de salud pública en 23, 27,5, 32,5 y 37,5.</li>
+      <li><strong>{h.norm('nice')}</strong> y <strong>{h.norm('niceLower')}</strong>: <Fragment set:html={h.src('nice-ng246', 'guía NG246 del NICE, recomendaciones 1.9.10 a 1.9.14')} />. El NICE es el instituto británico que redacta las guías clínicas de la sanidad pública inglesa. Para las personas de origen familiar del sur de Asia, chino, de otros países asiáticos, de Oriente Medio, africano negro o afrocaribeño, el sobrepeso empieza en 23 y la obesidad en 27,5.</li>
+      <li><strong>{h.norm('japan')}</strong>: los grados de la Sociedad Japonesa para el Estudio de la Obesidad, tal como los publica el <Fragment set:html={h.src('japan-mhlw-bmi', 'Ministerio de Sanidad, Trabajo y Bienestar')} />. No hay franja de sobrepeso: la obesidad de grado 1 empieza en 25.</li>
+      <li><strong>{h.norm('china')}</strong>: <Fragment set:html={h.src('china-wst428', 'norma sanitaria WS/T 428-2013')} /> de la Comisión Nacional de Salud.</li>
+      <li><strong>{h.norm('korea')}</strong>: <Fragment set:html={h.src('korea-ksso-2022', 'la guía de 2022 de la Sociedad Coreana para el Estudio de la Obesidad')} />.</li>
+      <li><strong>{h.norm('india')}</strong>: <Fragment set:html={h.src('india-2009', 'el consenso de 2009 para la población india')} />.</li>
+    </ul>
+    <p>El país o el origen que usted elige solo decide qué escala se muestra primero; el comparador muestra siempre las ocho.</p>
+
+    <h2>3. Edad</h2>
+    <p>Los umbrales de adulto se aplican desde los {P.child.adultFromYears} años. Japón fija un IMC objetivo distinto según la edad en sus <Fragment set:html={h.src('japan-dri-2025', 'Ingestas Dietéticas de Referencia 2025')} />: a los 70 años, el objetivo es de {h.dec(jt.min, 1)} a {h.dec(jt.max, 1)}. El NICE señala que el IMC es menos fiable desde los {P.niceOlderAge.from} años, cuando se pierde músculo; la calculadora lo indica pero no mueve los umbrales, porque ninguna escala nacional los mueve.</p>
+
+    <h2>4. Niños y adolescentes</h2>
+    <p>De los 5 a los 19 años, el IMC se compara con la <Fragment set:html={h.src('who-5-19', 'referencia de crecimiento de la OMS de 2007')} /> para el sexo y la edad en meses. El motor aplica el método LMS publicado por la OMS, z = ((IMC / M)<sup>L</sup> − 1) / (L × S), con el ajuste de la OMS más allá de ±3 DE. La delgadez está por debajo de −2 DE, el sobrepeso por encima de +1 DE y la obesidad por encima de +2 DE, los umbrales que da la OMS para este grupo de edad. Por debajo de 5 años, la OMS usa otro patrón que este sitio no cubre.</p>
+
+    <h2>5. Peso ideal</h2>
+    <p>Las cuatro ecuaciones suman a un peso de base una cantidad fija por pulgada por encima de cinco pies; proceden de <Fragment set:html={h.src('pai-2000', 'Pai y Paloucek (2000)')} />, <Fragment set:html={h.src('robinson-1983', 'Robinson y colaboradores (1983)')} /> y <Fragment set:html={h.src('miller-1983', 'Miller y colaboradores (1983)')} />. Para un hombre de {h.cm(175)}, dan {h.wRange(id.min, id.max)}; el peso estándar japonés con IMC {P.japanStandardBmi.value} da {h.kg(id.standard22)}. Por debajo de cinco pies ({h.cm(P.ideal.baseInches * P.ideal.inchCm)}) las ecuaciones no se diseñaron para usarse: la calculadora prolonga la recta y lo advierte.</p>
+    <ul>
+      {h.FORMULA_IDS.map((f) => { const s = P.ideal.formulas[f]; return <li><strong>{h.formula(f)}</strong>: hombres {h.dec(s.m[0], 2)} {s.unit} + {h.dec(s.m[1], 2)} {s.unit} por pulgada, mujeres {h.dec(s.f[0], 2)} {s.unit} + {h.dec(s.f[1], 2)} {s.unit} por pulgada.</li>; })}
+    </ul>
+
+    <h2>6. Pruebas</h2>
+    <p>En cada compilación, las pruebas comprueban cada umbral de cada escala a ambos lados de su límite, el rango saludable en cada estatura de 140 a 210 cm frente a la clasificación, cada fórmula de peso ideal frente a sus coeficientes publicados y las curvas de la OMS reconstruidas a partir de L, M y S frente a las tablas de la OMS, mes a mes. Si una falla, el sitio no se publica.</p>
+
+    <h2>7. Lo que no se modela</h2>
+    <ul>
+      <li>El embarazo y la lactancia, los niños menores de cinco años, las personas con una amputación.</li>
+      <li>El porcentaje de grasa corporal: el IMC no lo mide y el sitio no lo adivina.</li>
+      <li>La masa muscular de los deportistas y la pérdida de estatura con la edad.</li>
+      <li>Cualquier meta de pérdida o ganancia de peso, que es una decisión que se toma con un médico.</li>
+    </ul>
+    <p>Correcciones: <a href={route('contact', lang)}>página de contacto</a>. Son cálculos basados en reglas publicadas, no un diagnóstico.</p>
+  </article>
+</PageLayout>

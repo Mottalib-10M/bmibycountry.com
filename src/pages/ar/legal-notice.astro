@@ -1,0 +1,37 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ar';
+const title = `الإشعار القانوني – ${SITE_NAMES[lang]}`;
+const description = 'الناشر، والمسؤول عن المحتوى، وجهة الاستضافة، وأن الموقع لا يقدم استشارة طبية، والملكية الفكرية، والبيانات الشخصية، والقانون الواجب التطبيق على هذا الموقع.';
+---
+{/* Version arabe adaptée à la main de la page anglaise générée par scripts/gen-legal-pages.py
+     (trame, décision GA4 du 2026-10-17) : le script ne produit pas l'arabe. Reporter ici
+     toute modification faite sur la page anglaise. */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'الإشعار القانوني' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>الإشعار القانوني</h1>
+    <p>معلومات عن الناشر وعن شروط استخدام {SITE_URL}.</p>
+    <h2>الناشر</h2>
+    <LegalIdentity lang={lang} />
+    <p>المسؤول عن المحتوى: {AUTHOR_NAME}، المسؤولة عن المحتوى المنشور على {SITE_URL}.</p>
+    <h2>الاستضافة</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>غرض الموقع، ولا استشارة</h2>
+    <p>يقدم الموقع حاسبات وأدلة مجانية للمعلومة. النتائج تقديرات مبنية على القواعد والحدود الرسمية المذكورة في كل صفحة، وليست استشارة طبية شخصية ولا تشخيصًا ولا التزامًا من أي جهة. المنهجية والحدود: <a href={route('method', lang)}>طريقة الحساب</a>.</p>
+    <h2>المسؤولية</h2>
+    <p>تُحدَّث المعاملات وتُراجَع الحسابات مقابل حالات مرجعية، دون ضمان خلوها من الخطأ. لا يتحمل الناشر مسؤولية قرار اتُّخذ بالاعتماد على تقدير وحده. أبلغنا عن الأخطاء عبر <a href={route('contact', lang)}>صفحة التواصل</a>.</p>
+    <h2>الملكية الفكرية</h2>
+    <p>النصوص والتصميم والشيفرة ملك للناشر، ويُرحَّب بالاقتباس القصير مع رابط إلى الصفحة الأصلية.</p>
+    {/* gen-legal-pages:terms */}
+    <h2>البيانات الشخصية وملفات تعريف الارتباط</h2>
+    {GA4_ID ? (<p>ما تكتبه في الحاسبات يبقى في متصفحك. يضع الموقع ملفات تعريف ارتباط لقياس الزيارات بأداة Google Analytics (<code>_ga</code>، <code>_ga_{GA4_ID.replace('G-', '')}</code>، 13 شهرًا على الأكثر)، دون إعلانات{CLARITY_ID && '، ويُراقَب استقرار الصفحات بأداة Microsoft Clarity دون ملفات تعريف ارتباط'}. التفاصيل والأساس القانوني وطريقة الاعتراض: <a href={route('privacy', lang)}>سياسة الخصوصية</a> وصفحة <a href={route('cookies', lang)}>ملفات تعريف الارتباط</a>.</p>) : (<p>ما تكتبه في الحاسبات يبقى في متصفحك، ولا يضع الموقع ملفات تعريف ارتباط{CLARITY_ID && '، ويُراقَب استقرار الصفحات بشكل مجهول بأداة Microsoft Clarity دون ملفات تعريف ارتباط'}. انظر <a href={route('privacy', lang)}>سياسة الخصوصية</a> وصفحة <a href={route('cookies', lang)}>ملفات تعريف الارتباط</a>.</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>الإبلاغ عن محتوى</h2>
+    <p>أبلغ عن أي محتوى غير مشروع على <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>، مع عنوان الصفحة والسبب.</p>
+    <h2>القانون الواجب التطبيق</h2>
+    <p>يُطبَّق القانون الفرنسي. وعند تعذر التسوية الودية تختص محاكم {LEGAL.jurisdiction}. آخر تحديث: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

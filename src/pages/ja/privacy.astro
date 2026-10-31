@@ -1,0 +1,52 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ja';
+const title = `プライバシーポリシー｜${SITE_NAMES[lang]}`;
+const description = GA4_ID ? 'Google Analyticsによるアクセス解析とクッキー（広告なし）、ブラウザ内にとどまる入力値、サーバーのアクセスログ、あなたの権利と監督機関について。' : '入力値はブラウザ内にとどまり、クッキーは使いません。サーバーのアクセスログ、データの取り扱い、あなたの権利と監督機関について。';
+---
+{/* Version japonaise des pages générées par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17) :
+     même logique GA4_ID / CLARITY_ID que la version anglaise. */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'プライバシーポリシー' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>プライバシーポリシー</h1>
+    <p>このページでは、{SITE_URL}の利用に伴う個人データの取り扱いについて、EU一般データ保護規則（GDPR、規則（EU）2016/679）第12条から第14条にもとづいて説明します。</p>
+    <h2>1. 管理者</h2>
+    <LegalIdentity lang={lang} />
+    <p>データに関するご質問：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>。GDPR第37条の条件に当たらないため、データ保護責任者は任命していません。</p>
+    <h2>2. 入力した内容はブラウザ内にとどまります</h2>
+    <p>本サイトの計算はお使いのブラウザの中で行われます。入力した身長、体重、年齢などは<strong>どのサーバーにも送信されず</strong>、どこにも保存されず、いかなる識別子とも結びつけられません。会員登録、氏名、メールアドレスの入力も求めません。共有リンクにはページのアドレスに入力値が含まれるので、送る相手はご自身で選んでください。</p>
+    <h2>3. 行っているデータの取り扱い</h2>
+    <h3>ホスティング事業者のアクセスログ</h3>
+    <p>ホスティング事業者は、リクエストごとにIPアドレス、日時、要求されたページ、ブラウザ、参照元ページを記録します。目的：サービスの安全確保と障害の診断。法的根拠：運営者の正当な利益（GDPR第6条第1項(f)）。保存期間：ホスティング事業者の方針による。</p>
+    {GA4_ID ? (<>
+    <h3>Google Analyticsによるアクセス解析</h3>
+    <p>本サイトは、訪問数を数え、どのページが役に立っているかを知るためにGoogle Analytics 4を使っています。対象は、閲覧ページ、参照元ページ、滞在時間、端末とブラウザの種類、おおよその国と都市です。そのためにGoogle Analyticsは、お使いの端末に二つのクッキーを設定します。ランダムな識別子で訪問者を区別する<code>_ga</code>と、訪問の状態を保つ<code>_ga_{GA4_ID.replace('G-', '')}</code>です。有効期間は最長13か月（390日）に設定しており、訪問のたびに延長されることはありません。Googleの初期設定は2年です。</p>
+    <p>IPアドレスは匿名化されます。Google Analytics 4はIPアドレスを記録・保存せず、収集の時点でおおよその国と都市を割り出すためにだけ使います。Google Analyticsに送るページのアドレスからはパラメータを取り除くので、共有リンクに含まれる入力値は送られません。本サイトは広告を表示しません。広告用ストレージ、広告用ユーザーデータ、広告のパーソナライズ、Googleシグナルは無効にしており、測定データを広告主と共有することもありません。</p>
+    <p>目的：アクセス解析。法的根拠：運営者の正当な利益（GDPR第6条第1項(f)）。提供者：Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland。Googleでの保存期間：訪問単位・識別子単位のデータは14か月で削除され、匿名の集計値だけが残ります。</p>
+    </>) : (<>
+    <h3>アクセス解析は行っていません</h3>
+    <p>本サイトはクッキー（cookie）不使用で、アクセス解析や広告のツールも使っていません。</p>
+    </>)}
+    {CLARITY_ID && (<>
+    <h3>Microsoft Clarityによる技術的な安定性の監視（クッキーなし）</h3>
+    <p>エラー、表示の遅いページ、反応しないボタンを見つけるため、本サイトはクッキーを使わないモードでMicrosoft Clarityを利用しています。Clarityはクッキーを設定せず、ページの表示ごとに別の識別子を使い、ページの文章と入力値は伏せられます。Clarityが受け取るのは、ページの構造、クリック、スクロール、端末の種類、読み込み時間、エラーです。目的：サイトの安定性。法的根拠：運営者の正当な利益（GDPR第6条第1項(f)）。提供者：Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland。保存期間：ページの記録は30日、集計データは最長13か月。</p>
+    </>)}
+    <h3>お送りいただいたメッセージ</h3>
+    <p>お問い合わせ先にメールをいただいた場合、メールアドレスとメッセージは、返信し、必要に応じて誤りを修正するのに必要な期間だけ保管し、最後のやりとりから遅くとも3年後に削除します。法的根拠：運営者の正当な利益（GDPR第6条第1項(f)）。</p>
+    <h2>4. 受領者</h2>
+    <p>データを販売、貸与、譲渡することはありません。アクセスできるのは、GDPR第28条にもとづく処理者として、ホスティング事業者{GA4_ID && '、Google AnalyticsについてはGoogle Ireland Limited'}{CLARITY_ID && '、ClarityについてはMicrosoft Ireland Operations Limited'}に限られます。本サイトでは広告ネットワークは動いていません。</p>
+    <h2>5. 欧州連合域外への移転</h2>
+    <p>ホスティング事業者のログは米国で処理されることがあります。{GA4_ID && 'Google Analyticsのデータは米国のGoogle LLCに移転されることがあります。'}{CLARITY_ID && 'Clarityのデータは米国のMicrosoft Corporationに移転されることがあります。'}これらの移転は、EU・米国データプライバシー枠組みと欧州委員会の標準契約条項にもとづいています。</p>
+    <h2>6. あなたの権利</h2>
+    <p>GDPR第15条から第22条に定める、アクセス、訂正、消去、処理の制限、異議、データポータビリティの権利があります。<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までご連絡ください。1か月以内にお返事します。会員登録がないため、通常はあなたを特定できるデータを保有しておらず、その場合はその旨をお伝えします。</p>
+    {GA4_ID && (<p>私たちに連絡せずにアクセス解析を拒否するには、ブラウザの設定でクッキーをブロックまたは削除するか、<a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google アナリティクス オプトアウト アドオン</a>をインストールしてください。サイトはそのまま同じように使えます。</p>)}
+    {CLARITY_ID && (<p>安定性の監視を拒否するには、ブラウザまたはコンテンツブロッカーで<code>clarity.ms</code>のドメインをブロックしてください。</p>)}
+    <p>監督機関に苦情を申し立てることもできます：{LEGAL.supervisoryAuthority}（<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>）。</p>
+    <h2>7. 自動化された意思決定は行いません</h2>
+    <p>計算結果は、あなたの求めに応じて、あなたの入力値から、あなたのブラウザの中で作られる推定値です。法的な効果はなく、GDPR第22条にいう自動化された意思決定には当たりません。プロファイリングも行いません。</p>
+    <p><a href={route('cookies', lang)}>クッキーについて</a>もあわせてご覧ください。最終更新日：{LAST_UPDATED}。</p>
+  </div>
+</PageLayout>

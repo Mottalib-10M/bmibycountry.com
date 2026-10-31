@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'es';
+const path = route('contact', lang);
+const description = 'Escriba al editor de BMI by Country sobre un umbral, una fórmula o una fuente. Solo por correo; no respondemos a preguntas sobre su propia salud o su peso.';
+---
+<PageLayout title="Contacto de BMI by Country: correcciones de umbrales y fórmulas" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contacto', description, path, lang })]} breadcrumbs={[{ label: 'Contacto' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none prose-headings:font-serif">
+    <h1>Contacto</h1>
+    <p>Por correo electrónico: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. No hay formulario ni boletín: el sitio no vende nada, así que no tiene motivo para guardar direcciones.</p>
+    <h2>Mensajes que ayudan</h2>
+    <ul>
+      <li>Un organismo nacional que ha cambiado sus umbrales de IMC, con el enlace al nuevo texto.</li>
+      <li>Una página que indica un umbral distinto del de la fuente que cita, con el pasaje en cuestión.</li>
+      <li>Un resultado que parece erróneo, con la estatura, el peso, la edad y la opción que introdujo.</li>
+      <li>Insertar la calculadora en la web de una clínica, un colegio o una asociación: el código está en la <a href={route('widget', lang)}>página de inserción</a>.</li>
+    </ul>
+    <h2>Lo que no podemos hacer</h2>
+    <p>No podemos valorar su salud, el crecimiento de su hijo ni un plan para adelgazar, y no recomendamos ningún producto ni profesional. Su médico, su enfermera o un dietista-nutricionista sí pueden.</p>
+    <h2>Editor</h2>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>

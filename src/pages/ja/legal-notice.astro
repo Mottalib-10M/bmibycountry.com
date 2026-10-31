@@ -1,0 +1,36 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ja';
+const title = `運営者情報・利用規約｜${SITE_NAMES[lang]}`;
+const description = '本サイトの運営者、編集責任者、ホスティング事業者、助言ではないことの明示、知的財産、個人データ、準拠法について。';
+---
+{/* Version japonaise des pages générées par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17) :
+     même logique GA4_ID / CLARITY_ID que la version anglaise. */}
+<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: '運営者情報' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>運営者情報・利用規約</h1>
+    <p>{SITE_URL}の運営者と利用条件についての情報です。</p>
+    <h2>運営者</h2>
+    <LegalIdentity lang={lang} />
+    <p>編集責任者：{AUTHOR_NAME}（{SITE_URL}に掲載する内容に責任を負います）。</p>
+    <h2>ホスティング事業者</h2>
+    <LegalIdentity mode="hosting" lang={lang} />
+    <h2>サイトの目的と、助言ではないこと</h2>
+    <p>本サイトは、情報提供を目的として無料の計算ツールと解説を提供しています。結果は各ページに記載した公的なルールと基準にもとづく推定値であり、個別の助言、診断、いかなる機関の決定や約束でもありません。方法と限界：<a href={route('method', lang)}>計算方法</a>。</p>
+    <h2>責任</h2>
+    <p>パラメータは更新され、計算は参照用の事例で確認していますが、誤りがないことを保証するものではありません。推定値だけにもとづいて行った判断について、運営者は責任を負いません。誤りは<a href={route('contact', lang)}>お問い合わせ</a>からお知らせください。</p>
+    <h2>知的財産</h2>
+    <p>文章、デザイン、コードは運営者に帰属します。元のページへのリンクを添えた短い引用は歓迎します。</p>
+    {/* gen-legal-pages:terms */}
+    <h2>個人データとクッキー</h2>
+    {GA4_ID ? (<p>計算ツールに入力した内容はブラウザ内にとどまります。本サイトはGoogle Analyticsのアクセス解析用クッキー（<code>_ga</code>、<code>_ga_{GA4_ID.replace('G-', '')}</code>、最長13か月）を設定し、広告は表示しません{CLARITY_ID && '。ページの安定性はクッキーを使わないMicrosoft Clarityで監視しています'}。詳細、法的根拠、拒否の方法：<a href={route('privacy', lang)}>プライバシーポリシー</a>と<a href={route('cookies', lang)}>クッキーについて</a>。</p>) : (<p>計算ツールに入力した内容はブラウザ内にとどまり、本サイトはクッキーを設定しません{CLARITY_ID && '。ページの安定性はクッキーを使わないMicrosoft Clarityで匿名に監視しています'}。<a href={route('privacy', lang)}>プライバシーポリシー</a>と<a href={route('cookies', lang)}>クッキーについて</a>をご覧ください。</p>)}
+    {/* /gen-legal-pages:terms */}
+    <h2>コンテンツの通報</h2>
+    <p>違法なコンテンツは、ページのアドレスと理由を添えて<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までお知らせください。</p>
+    <h2>準拠法</h2>
+    <p>フランス法に準拠します。協議で解決しない場合は、{LEGAL.jurisdiction}の管轄裁判所によります。最終更新日：{LAST_UPDATED}。</p>
+  </div>
+</PageLayout>
