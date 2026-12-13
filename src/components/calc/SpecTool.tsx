@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
-import { Head, Rows, Shell } from './kit';
+import { EtapeSuivante, Head, Rows, Shell } from './kit';
 import { Choice, ShareRow } from './parts';
 import { readParams } from '../../lib/url-state';
 import { getTool } from '../../lib/tool-specs';
@@ -17,9 +17,11 @@ import type { Lang } from '../../lib/format';
 import P from '../../data/params-2026.json';
 
 const MORE: Record<Lang, string> = { en: 'More options', es: 'Más opciones', ar: 'خيارات أخرى', ja: 'その他の設定' };
-interface Props { kind: string; arg?: string; methodHref?: string; idPrefix?: string; lang?: Lang }
+const EXAMPLE: Record<Lang, string> = { en: 'Example figures: type your own.', es: 'Cifras de ejemplo: escriba las suyas.', ar: 'أرقام مثال: اكتب أرقامك.', ja: '例の数値です。ご自身の数値を入れてください。' };
+const PRIVATE: Record<Lang, string> = { en: 'Nothing you type leaves your phone or computer.', es: 'Nada de lo que escribe sale de su móvil u ordenador.', ar: 'لا يخرج شيء مما تكتبه من هاتفك أو حاسوبك.', ja: '入力した内容が端末の外に送られることはありません。' };
+interface Props { kind: string; arg?: string; methodHref?: string; /** Page linked from the next step. */ nextHref?: string; idPrefix?: string; lang?: Lang }
 
-export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang = 'en' }: Props) {
+export default function SpecTool({ kind, arg, methodHref, nextHref, idPrefix = 't', lang = 'en' }: Props) {
   const spec = useMemo(() => getTool(kind, arg ? JSON.parse(arg) : undefined, lang), [kind, arg, lang]);
   const defaults = useMemo(() => Object.fromEntries(spec.inputs.map((i) => [i.id, i.def])) as V, [spec]);
   const [v, setV] = useState<V>(defaults);
@@ -53,7 +55,8 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
   const main = spec.inputs.filter((i) => !i.adv), adv = spec.inputs.filter((i) => i.adv);
   return (
     <Shell id={kind} lang={lang} exemple={{ touched, suppose: kind === 'bmi' && !arg ? P.exemple.description[lang] : undefined, champs: spec.inputs.map((i) => ({ options: i.kind === 'choice' || i.kind === 'select' ? i.options : undefined })) }}
-      form={(
+      form={(<>
+        {!Object.values(touched).some(Boolean) && <p data-exemple-champs className="text-sm font-semibold text-navy-900">{EXAMPLE[lang]}</p>}
         <div className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
           {main.map(field)}
           {adv.length > 0 && (
@@ -63,11 +66,13 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
             </details>
           )}
         </div>
-      )}
+        <p className="text-sm text-navy-700">{PRIVATE[lang]}</p>
+      </>)}
       result={(<>
         <Head label={out.label} value={out.value} sub={out.sub} />
         {out.alert && <p data-alerte role="note" className="mt-3 border-s-4 border-amber-500 ps-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
         {!(out.rowsInTable && out.table) && <Rows rows={out.rows.map(([l, x]) => [l, x])} />}
+        {out.next && <EtapeSuivante texte={out.next} lien={nextHref ? ['', nextHref] : undefined} />}
         {out.note && <p className="mt-3 text-sm text-navy-700" dangerouslySetInnerHTML={{ __html: out.note }} />}
         <ShareRow methodHref={methodHref} lang={lang} values={v as Record<string, string | number>} />
       </>)}

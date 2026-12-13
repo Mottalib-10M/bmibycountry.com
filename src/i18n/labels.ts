@@ -19,10 +19,10 @@ export const NORM_NAME: Record<NormId, L4> = {
 };
 /** Short names for narrow tables. */
 export const NORM_SHORT: Record<NormId, L4> = {
-  who: { en: 'WHO', es: 'OMS', ar: 'الصحة العالمية', ja: 'WHO' },
-  nice: { en: 'NICE', es: 'NICE', ar: 'NICE', ja: 'NICE' },
-  niceLower: { en: 'NICE lower', es: 'NICE umbral bajo', ar: 'NICE المخفّض', ja: 'NICE（低め）' },
-  whoAsia: { en: 'WHO Asia', es: 'OMS Asia', ar: 'الصحة العالمية لآسيا', ja: 'WHOアジア' },
+  who: { en: 'World (WHO)', es: 'Mundo (OMS)', ar: 'العالم (الصحة العالمية)', ja: '世界（WHO）' },
+  nice: { en: 'UK (NICE)', es: 'Reino Unido (NICE)', ar: 'بريطانيا (NICE)', ja: '英国（NICE）' },
+  niceLower: { en: 'UK, Asian or Black', es: 'Reino Unido, límite bajo', ar: 'بريطانيا، الحد المخفّض', ja: '英国（低めの基準）' },
+  whoAsia: { en: 'Asia (WHO)', es: 'Asia (OMS)', ar: 'آسيا (الصحة العالمية)', ja: 'アジア（WHO）' },
   japan: { en: 'Japan', es: 'Japón', ar: 'اليابان', ja: '日本' },
   china: { en: 'China', es: 'China', ar: 'الصين', ja: '中国' },
   korea: { en: 'Korea', es: 'Corea', ar: 'كوريا', ja: '韓国' },
@@ -41,15 +41,15 @@ const CLS: Record<Cls, L4> = {
 };
 /** Wording each body uses where it differs from the generic label. */
 const CLS_OVERRIDE: Partial<Record<NormId, Partial<Record<Cls, L4>>>> = {
-  who: { over: { en: 'Pre-obesity (overweight)', es: 'Preobesidad (sobrepeso)', ar: 'ما قبل السمنة (زيادة الوزن)', ja: '前肥満（過体重）' } },
+  who: { over: { en: 'Overweight', es: 'Sobrepeso', ar: 'زيادة الوزن', ja: '過体重' } },
   nice: { normal: { en: 'Healthy weight', es: 'Peso saludable', ar: 'وزن صحي', ja: '健康体重' } },
   niceLower: { normal: { en: 'Healthy weight', es: 'Peso saludable', ar: 'وزن صحي', ja: '健康体重' } },
   whoAsia: {
     normal: { en: 'Acceptable risk', es: 'Riesgo aceptable', ar: 'خطر مقبول', ja: 'リスク許容範囲' },
-    over: { en: 'Increased risk', es: 'Riesgo aumentado', ar: 'خطر مرتفع', ja: 'リスク増加' },
-    ob1: { en: 'High risk', es: 'Riesgo alto', ar: 'خطر عالٍ', ja: '高リスク' },
-    ob2: { en: 'High risk (32.5 point)', es: 'Riesgo alto (punto 32,5)', ar: 'خطر عالٍ (نقطة 32.5)', ja: '高リスク（32.5の区分）' },
-    ob3: { en: 'High risk (37.5 point)', es: 'Riesgo alto (punto 37,5)', ar: 'خطر عالٍ (نقطة 37.5)', ja: '高リスク（37.5の区分）' },
+    over: { en: 'Increased risk', es: 'Riesgo aumentado', ar: 'خطر متزايد', ja: 'リスク増加' },
+    ob1: { en: 'High risk', es: 'Riesgo alto', ar: 'خطر مرتفع', ja: '高リスク' },
+    ob2: { en: 'High risk (32.5 point)', es: 'Riesgo alto (punto 32,5)', ar: 'خطر مرتفع (نقطة 32.5)', ja: '高リスク（32.5の区分）' },
+    ob3: { en: 'High risk (37.5 point)', es: 'Riesgo alto (punto 37,5)', ar: 'خطر مرتفع (نقطة 37.5)', ja: '高リスク（37.5の区分）' },
   },
   korea: { over: { en: 'Pre-obesity', es: 'Preobesidad', ar: 'ما قبل السمنة', ja: '肥満前段階' } },
   japan: { under: { en: 'Low weight', es: 'Bajo peso', ar: 'وزن منخفض', ja: '低体重（やせ）' } },
@@ -58,13 +58,13 @@ export const clsName = (n: NormId, c: Cls, lang: Lang) => CLS_OVERRIDE[n]?.[c]?.
 export const genericCls = (c: Cls, lang: Lang) => CLS[c][lang];
 
 export const ORIGIN_NAME: Record<Origin, L4> = {
-  global: { en: 'Anywhere (WHO)', es: 'Cualquier país (OMS)', ar: 'أي بلد (منظمة الصحة العالمية)', ja: '指定なし（WHO）' },
+  global: { en: 'Europe, Americas, Africa… (WHO)', es: 'España, América Latina… (OMS)', ar: 'الدول العربية ومعظم العالم', ja: '欧米など多くの国（WHO）' },
   uk: { en: 'UK, white European background', es: 'Reino Unido, origen europeo blanco', ar: 'المملكة المتحدة، أصل أوروبي أبيض', ja: '英国（欧州系）' },
   ukLower: { en: 'UK, Asian, Black or Middle Eastern background', es: 'Reino Unido, origen asiático, negro o de Oriente Medio', ar: 'المملكة المتحدة، أصل آسيوي أو أفريقي أو شرق أوسطي', ja: '英国（アジア系・アフリカ系・中東系）' },
   japan: { en: 'Japan', es: 'Japón', ar: 'اليابان', ja: '日本' },
   china: { en: 'China', es: 'China', ar: 'الصين', ja: '中国' },
   korea: { en: 'South Korea', es: 'Corea del Sur', ar: 'كوريا الجنوبية', ja: '韓国' },
-  india: { en: 'India, South Asian', es: 'India, sur de Asia', ar: 'الهند وجنوب آسيا', ja: 'インド・南アジア' },
+  india: { en: 'Living in India or South Asia', es: 'Residente en India o sur de Asia', ar: 'مقيم في الهند أو جنوب آسيا', ja: 'インド・南アジア在住' },
   asia: { en: 'Other Asian country', es: 'Otro país asiático', ar: 'بلد آسيوي آخر', ja: 'その他のアジア' },
 };
 

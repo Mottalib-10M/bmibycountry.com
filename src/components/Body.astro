@@ -3,11 +3,12 @@
 import PageMini from './calc/PageMini';
 import { miniHref } from '../lib/mini-targets';
 import type { Locale } from '../i18n/routes';
-interface Props { html: string; path: string; lang: Locale }
-const { html, path, lang } = Astro.props;
+interface Props { html: string; path: string; lang: Locale; /** Calculator already at the top of the page: a second copy lost the reader's figures (naive testers, 2026-12-13), a link replaces it. */ tool?: string }
+const OWN: Record<Locale, string> = { en: 'Enter your own height and weight', es: 'Escribir mi altura y mi peso', ar: 'أدخل طولك ووزنك', ja: '自分の身長と体重を入力する' };
+const { html, path, lang, tool } = Astro.props;
 const parts = html.split(/<!--mini:([A-Za-z0-9_]+)(?:\|([A-Za-z0-9+/=]+))?-->/);
 const decode = (b?: string) => (b ? Buffer.from(b, 'base64').toString('utf8') : undefined);
 ---
 <div class="prose prose-slate max-w-none prose-headings:font-serif">
-  {parts.map((p, i) => i % 3 === 0 ? <Fragment set:html={p ?? ''} /> : i % 3 === 1 ? <div data-chrome class="not-prose"><PageMini client:load kind={p} lang={lang} arg={decode(parts[i + 1])} href={miniHref(p, path, lang)} /></div> : null)}
+  {parts.map((p, i) => i % 3 === 0 ? <Fragment set:html={p ?? ''} /> : i % 3 === 1 ? (p === tool ? <p data-chrome><a href="#tool" class="font-semibold">{OWN[lang]}</a></p> : <div data-chrome class="not-prose"><PageMini client:load kind={p} lang={lang} arg={decode(parts[i + 1])} href={miniHref(p, path, lang)} /></div>) : null)}
 </div>

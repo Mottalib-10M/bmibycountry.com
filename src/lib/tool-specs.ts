@@ -35,7 +35,7 @@ const weightIns = (lang: Lang, a: V): Input[] => [
 const ageIn = (lang: Lang, a: V, help = true): Input => ({ id: 'age', label: T(lang)('Age', 'Edad', 'العمر', '年齢'), def: N(a.age ?? P.exemple.valeurs.age), unit: unitsOf(lang).yr, max: 120, decimals: 1,
   ...(help ? { help: T(lang)(`Under ${CHILD.adultFromYears}: WHO BMI-for-age from ${CHILD.ageMinYears}.`, `De ${CHILD.ageMinYears} a ${CHILD.adultFromYears - 1}: tablas infantiles.`, `دون ${CHILD.adultFromYears}: مؤشر العمر لمنظمة الصحة العالمية من ${CHILD.ageMinYears} سنوات.`, `${CHILD.adultFromYears}歳未満はWHOの年齢別BMI（${CHILD.ageMinYears}歳から）。`) } : {}) });
 const sexIn = (lang: Lang, a: V): Input => ({ id: 'sex', kind: 'choice', label: T(lang)('Sex', 'Sexo', 'الجنس', '性別'), def: S(a.sex ?? P.exemple.valeurs.sex), options: (['f', 'm'] as const).map((s) => ({ value: s, label: SEX_NAME[s][lang] })) });
-const originIn = (lang: Lang, a: V, adv = false): Input => ({ id: 'origin', kind: 'select', adv, label: T(lang)('Country or family background', 'País u origen familiar', 'البلد أو الأصل العائلي', '国・ルーツ'), def: S(a.origin ?? defOrigin(lang)), options: ORIGINS.map((o) => ({ value: o, label: ORIGIN_NAME[o][lang] })) });
+const originIn = (lang: Lang, a: V, adv = false): Input => ({ id: 'origin', kind: 'select', adv, label: T(lang)('Country or family background', 'País u origen familiar', 'البلد أو الأصل العائلي', '国・ルーツ'), def: S(a.origin ?? defOrigin(lang)), options: ORIGINS.map((o) => ({ value: o, label: ORIGIN_NAME[o][lang] })), help: T(lang)('Choose the country where you live.', 'Elija el país donde vive.', 'اختر البلد الذي تعيش فيه.', 'お住まいの国を選んでください。') });
 
 /** Height in cm and weight in kg from either unit system. */
 function body(v: V) {
@@ -50,10 +50,10 @@ function normTable(lang: Lang, h: number, imperial: boolean, primary: NormId, b?
   const t = T(lang);
   const order = [primary, ...NORM_ORDER.filter((n) => n !== primary)];
   return {
-    caption: t(`Weights for a height of ${ht(h, imperial, 'en')} under each norm`, `Pesos para una altura de ${ht(h, imperial, 'es')} según cada norma`, `الأوزان لطول ${ht(h, imperial, 'ar')} حسب كل معيار`, `身長${ht(h, imperial, 'ja')}の場合の各基準の体重`),
+    caption: t(`At ${ht(h, imperial, 'en')}, the first row is the scale you chose; the others show what another country would say.`, `Con ${ht(h, imperial, 'es')}, la primera fila es la escala que ha elegido; las demás muestran lo que diría otro país.`, `عند طول ${ht(h, imperial, 'ar')}: السطر الأول هو المعيار الذي اخترته، والبقية تبيّن ما يقوله بلد آخر.`, `身長${ht(h, imperial, 'ja')}の場合。1行目が選んだ基準、その下はほかの国の基準です。`),
     headers: b === undefined
       ? [t('Norm', 'Norma', 'المعيار', '基準'), t('Healthy weight', 'Peso normal', 'الوزن الطبيعي', '普通体重の範囲'), t('Overweight from', 'Sobrepeso desde', 'زيادة الوزن من', '過体重の下限'), t('Obesity from', 'Obesidad desde', 'السمنة من', '肥満の下限')]
-      : [t('Norm', 'Norma', 'المعيار', '基準'), t('Your category', 'Su categoría', 'فئتك', 'あなたの判定'), t('Healthy weight', 'Peso normal', 'الوزن الطبيعي', '普通体重の範囲'), t('Obesity from', 'Obesidad desde', 'السمنة من', '肥満の下限')],
+      : [t('Norm', 'Norma', 'المعيار', '基準'), t('Category', 'Categoría', 'الفئة', '判定'), t('Healthy weight', 'Peso normal', 'الوزن الطبيعي', '普通体重の範囲'), t('Obesity from', 'Obesidad desde', 'السمنة من', '肥満の下限')],
     rows: order.map((n) => {
       const hw = healthyWeights(n, h);
       const over = hasOverweightBand(n) ? wt(weightFrom(overweightFrom(n), h), imperial, lang) : t('no band', 'sin tramo', 'لا فئة', '区分なし');
@@ -94,25 +94,32 @@ const bmiTool: Maker = (lang, a) => {
       }
       const cls = classify(b, primary);
       const hw = healthyWeights(primary, h);
-      const id = idealAll(sex, h, primary);
       const jt = japanTarget(age);
+      // Why the verdict differs from the usual 25: said next to the result, not on another page.
+      const from = hasOverweightBand(primary) ? overweightFrom(primary) : 0, usual = overweightFrom('who');
+      const lower = from && from !== usual ? t(` It starts overweight at ${dec(from, 1, 'en')}, not ${dec(usual, 1, 'en')}, because health risks appear earlier there.`, ` Sitúa el sobrepeso desde ${dec(from, 1, 'es')}, no desde ${dec(usual, 1, 'es')}, porque los riesgos aparecen antes.`, ` تبدأ فيه زيادة الوزن من ${dec(from, 1, 'ar')} لا من ${dec(usual, 1, 'ar')}، لأن المخاطر تظهر أبكر.`, `。この基準では過体重が${dec(usual, 1, 'ja')}ではなく${dec(from, 1, 'ja')}から始まります（健康リスクがより早く現れるため）。`) : '';
+      const gap = w < hw.min ? w - hw.min : w > hw.max ? w - hw.max : 0;
       const rows: ToolOut['rows'] = [
-        [NORM_NAME[primary][lang], clsName(primary, cls, lang)],
-        [t('Healthy weight at your height', 'Peso normal para su altura', 'الوزن الطبيعي لطولك', 'あなたの身長の普通体重'), wRange(hw.min, hw.max, imperial, lang)],
-        [t('Ideal weight, four formulas', 'Peso ideal, cuatro fórmulas', 'الوزن المثالي، أربع معادلات', '理想体重（4つの式）'), wRange(id.min, id.max, imperial, lang)],
-        [t('Weight at BMI 22', 'Peso con IMC 22', 'الوزن عند مؤشر 22', 'BMI 22の体重（標準体重）'), wt(id.standard22, imperial, lang)],
+        [t('Healthy weight at your height', 'Peso saludable para su altura', 'الوزن الصحي لطولك', 'あなたの身長の普通体重'), wRange(hw.min, hw.max, imperial, lang)],
+        ...(gap ? [[gap > 0 ? t('Your weight is above it by', 'Su peso lo supera en', 'يزيد وزنك عنه بمقدار', '上限を超えている分') : t('Your weight is below it by', 'Su peso queda por debajo en', 'ينقص وزنك عنه بمقدار', '下限に足りない分'), wt(Math.abs(gap), imperial, lang)] as [string, string]] : []),
       ];
-      if (jt) rows.push([t(`Japan target BMI at ${num(age, 0, 'en')}`, `IMC objetivo en Japón a los ${num(age, 0, 'es')}`, `المؤشر المستهدف في اليابان لعمر ${num(age, 0, 'ar')}`, `${num(age, 0, 'ja')}歳の目標BMI（日本）`), `${dec(jt.min, 1, lang)}–${dec(jt.max, 1, lang)}`]);
+      if (jt && primary === 'japan') rows.push([`${num(age, 0, 'ja')}歳の目標BMI（日本）`, `${dec(jt.min, 1, lang)}–${dec(jt.max, 1, lang)}`], ['BMI 22の体重（標準体重）', wt(standardWeight(h), imperial, lang)]);
       const older = age >= P.niceOlderAge.from;
+      // Next step (naive testers): NICE reads the waist against half the height, for adults with a BMI under 35.
+      const half = imperial ? `${num(Math.floor((h * P.waistToHeight.increasedFrom) / P.ideal.inchCm), 0, lang)} in` : `${num(Math.floor(h * P.waistToHeight.increasedFrom), 0, lang)} ${unitsOf(lang).cm}`;
+      const next = cls === 'under' ? t('mention this weight to your doctor, above all if you lost weight without trying.', 'coméntelo con su médico, sobre todo si ha perdido peso sin querer.', 'أخبر طبيبك بهذا الوزن، خصوصًا إن نقص وزنك دون قصد.', '意図せず体重が減った場合はとくに、医師に相談してください。')
+        : b >= P.waistToHeight.bmiMax ? t('talk to your doctor, who will look at blood pressure, blood sugar and your own history.', 'hable con su médico, que mirará la tensión, el azúcar y sus antecedentes.', 'تحدث إلى طبيبك لينظر في ضغط الدم والسكر وتاريخك الصحي.', '医師に相談し、血圧・血糖・これまでの病歴とあわせて見てもらいましょう。')
+        : cls === 'normal' ? t(`measure your waist: at your height, half is ${half}. Below it, both figures are reassuring.`, `mida su cintura: la mitad de su altura son ${half}. Por debajo, las dos cifras son tranquilizadoras.`, `قس محيط خصرك: نصف طولك هو ${half}. إذا كان أقل من ذلك فالرقمان مطمئنان.`, `腹囲を測ってみましょう。あなたの身長の半分は${half}です。それ未満なら、二つの数字とも安心材料です。`)
+        : t(`measure your waist: at your height, half is ${half}. At or above it, show both figures to your doctor; below it, part of the weight may be muscle.`, `mida su cintura: la mitad de su altura son ${half}. Si llega o la pasa, enseñe las dos cifras a su médico; por debajo, parte del peso puede ser músculo.`, `قس محيط خصرك: نصف طولك هو ${half}. إذا بلغه أو تجاوزه فاعرض الرقمين على طبيبك؛ وإذا كان أقل فقد يكون جزء من الوزن عضلات.`, `腹囲を測ってみましょう。あなたの身長の半分は${half}です。それ以上なら二つの数字を医師に見せてください。未満なら、体重の一部は筋肉かもしれません。`);
       return {
         label: t('Your BMI', 'Su IMC', 'مؤشر كتلة جسمك', 'あなたのBMI'),
-        value: b1(b, lang),
-        sub: t(`${clsName(primary, cls, 'en')} under ${NORM_NAME[primary].en}`, `${clsName(primary, cls, 'es')} según ${NORM_NAME[primary].es}`, `${clsName(primary, cls, 'ar')} وفق ${NORM_NAME[primary].ar}`, `${NORM_NAME[primary].ja}の判定：${clsName(primary, cls, 'ja')}`),
-        rows,
+        value: `${b1(b, lang)} · ${clsName(primary, cls, lang)}`,
+        sub: t(`On the scale of the country or background you chose: ${NORM_NAME[primary].en}.`, `En la escala del país u origen elegido: ${NORM_NAME[primary].es}.`, `وفق معيار البلد أو الأصل الذي اخترته: ${NORM_NAME[primary].ar}.`, `選んだ国・ルーツの基準：${NORM_NAME[primary].ja}`) + lower,
+        rows, next,
         table: normTable(lang, h, imperial, primary, b),
         note: older
-          ? t(`At ${P.niceOlderAge.from} and over, NICE asks for BMI to be read with caution: a slightly higher BMI may protect. A screening figure, not a diagnosis.`, `A partir de ${P.niceOlderAge.from} años, el NICE pide leer el IMC con cautela: un IMC algo más alto puede proteger. Es un cribado, no un diagnóstico.`, `من ${P.niceOlderAge.from} سنة فما فوق تطلب NICE قراءة المؤشر بحذر، فقد يكون المؤشر الأعلى قليلًا واقيًا. رقم للفحص لا تشخيص.`, `${P.niceOlderAge.from}歳以上ではBMIを慎重に解釈するようNICEは勧めています（やや高めのBMIが保護的な場合あり）。診断ではありません。`)
-          : t('A screening figure, not a diagnosis: muscle, pregnancy and waist size change the reading. Talk to a doctor about your own case.', 'Es un cribado, no un diagnóstico: el músculo, el embarazo y la cintura cambian la lectura. Hable de su caso con un médico.', 'رقم للفحص لا تشخيص: العضلات والحمل ومحيط الخصر تغيّر القراءة. ناقش حالتك مع طبيب.', 'BMIはふるい分けの目安で、診断ではありません。筋肉量・妊娠・腹囲で解釈が変わります。ご自身のことは医師に相談してください。'),
+          ? t(`At ${P.niceOlderAge.from} and over, NICE asks for BMI to be read with caution: a slightly higher BMI may protect. A screening figure, not a diagnosis.`, `A partir de ${P.niceOlderAge.from} años, el NICE pide leer el IMC con cautela: un IMC algo más alto puede proteger. Es una orientación, no un diagnóstico.`, `من ${P.niceOlderAge.from} سنة فما فوق تطلب NICE قراءة المؤشر بحذر، فقد يكون المؤشر الأعلى قليلًا واقيًا. رقم للفحص لا تشخيص.`, `${P.niceOlderAge.from}歳以上ではBMIを慎重に解釈するようNICEは勧めています（やや高めのBMIが保護的な場合あり）。診断ではありません。`)
+          : t('A screening figure, not a diagnosis: muscle, pregnancy and waist size change the reading. Talk to a doctor about your own case.', 'Es una orientación, no un diagnóstico: el músculo, el embarazo y la cintura cambian la lectura. Hable de su caso con un médico.', 'رقم للفحص لا تشخيص: العضلات والحمل ومحيط الخصر تغيّر القراءة. ناقش حالتك مع طبيب.', 'BMIはふるい分けの目安で、診断ではありません。筋肉量・妊娠・腹囲で解釈が変わります。ご自身のことは医師に相談してください。'),
       };
     },
   };

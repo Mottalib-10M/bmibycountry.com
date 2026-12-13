@@ -109,9 +109,8 @@ describe('calculators', () => {
   it('bmi: 68 kg at 170 cm is 23.5, normal under WHO, overweight under WHO Asia', () => {
     const s = getTool('bmi', {}, 'en'); const v = Object.fromEntries(s.inputs.map((i) => [i.id, i.def]));
     const o = s.run({ ...v, h: 170, w: 68, age: 35, origin: 'asia' });
-    expect(o.value).toBe('23.5');
-    expect(o.sub).toMatch(/Increased risk/);
-    expect(o.table?.rows.find((r) => r[0] === 'WHO')?.[1]).toBe('Normal weight');
+    expect(o.value).toBe('23.5 · Increased risk');
+    expect(o.table?.rows.find((r) => r[0] === 'World (WHO)')?.[1]).toBe('Normal weight');
   });
   it('bmi switches to BMI-for-age under 18', () => {
     const s = getTool('bmi', {}, 'en'); const v = Object.fromEntries(s.inputs.map((i) => [i.id, i.def]));
@@ -120,7 +119,7 @@ describe('calculators', () => {
   });
   it('Spanish uses a decimal comma', () => {
     const s = getTool('bmi', {}, 'es'); const v = Object.fromEntries(s.inputs.map((i) => [i.id, i.def]));
-    expect(s.run({ ...v, h: 170, w: 68 }).value).toBe('23,5');
+    expect(s.run({ ...v, h: 170, w: 68 }).value).toBe('23,5 · Peso normal');
   });
   it('params: sources exist for every norm and formula', () => {
     for (const n of Object.values(P.norms)) expect(P.sources).toHaveProperty(n.source);
