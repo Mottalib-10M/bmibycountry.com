@@ -11,7 +11,7 @@
  */
 // Fin de phrase : . ! ? (ou … ) suivi d'une espace puis d'une majuscule, d'un chiffre ou d'un guillemet ;
 // 。！？ (chinois, japonais) sans espace.
-const FIN = /(?<=[.!?…])\s+(?=[\p{Lu}\p{N}«“"(¿¡])|(?<=[。！？])/u;
+const FIN = /(?<=[.!?…])\s+(?=[\p{Lu}\p{Script=Arabic}\p{N}«“"(¿¡])|(?<=[。！？])/u;
 // Points qui ne finissent pas une phrase : ordinal ou jour (« 1. April », « 3. Säule »), initiales
 // (« U.S. », « z. B. »), abréviations courantes, et celles des citations de lois (« Cal. Fam. Code », « Fla. Stat. »,
 // « Tex. Fam. Code Ann. », « s. 29 », « Sec. 5 ») : testeurs naïfs du 2026-11-25 (restrainingorderbystate.com).
