@@ -131,7 +131,7 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
         {/* 2026-11-26 : couleur des liens du menu posée UNE fois ici (data-nav-liens), héritée par les rubriques et
              les liens directs : un en-tête de couleur (charte §10.5) change cette classe seule (avant : text-navy-600 en dur
              sur le lien direct, 1,2:1 sur un bandeau foncé, thuisbatterijsom.nl). */}
-        <div data-nav-liens class="hidden items-center gap-1 text-white lg:flex">
+        <div data-nav-liens class="hidden items-center gap-1 text-white xl:flex">
           {cats.map((cat, idx) => (
             <div class="nav-dropdown relative">
               <button class="nav-dropdown-trigger whitespace-nowrap flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium hover:bg-accent-800" aria-haspopup="true" aria-expanded="false">
@@ -148,8 +148,8 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
             <option value="">{choix.choisir}</option>{choix.options.map((o) => <option value={o.href} selected={o.href === pathname}>{o.label}</option>)}</select></label>}
           {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} hreflang={l} class="whitespace-nowrap ms-2 rounded-lg border border-white/60 px-2.5 py-1.5 text-xs font-semibold uppercase text-white hover:bg-accent-800">{l}</a>)}
         </div>
-        <div class="flex items-center gap-1 lg:hidden">
-          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} class="rounded-lg border border-white/60 px-1.5 py-1 text-xs font-semibold uppercase text-white">{l}</a>)}
+        <div class="flex items-center gap-1 xl:hidden">
+          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} class="max-[479px]:hidden rounded-lg border border-white/60 px-1.5 py-1 text-xs font-semibold uppercase text-white">{l}</a>)}
           <button id="mobile-menu-toggle" class="p-2 text-white" aria-label={ui.menuOpen} aria-expanded="false" aria-controls="mobile-menu">
             <svg class="menu-icone-ouvrir h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
             <svg class="menu-icone-fermer hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>
@@ -160,11 +160,12 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
            dépasse plus dessous), défilement contenu dans le panneau (overscroll-contain, page bloquée), remis en haut à
            chaque ouverture, croix pour fermer, lien vers l'accueil en tête ; rubriques en <details> natifs (sans JS, rien
            ne défile quand on les ouvre). */}
-      <div id="mobile-menu" class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-navy-200 bg-white px-4 pb-4 lg:hidden">
+      <div id="mobile-menu" class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-navy-200 bg-white px-4 pb-4 xl:hidden">
         <div class="border-b border-navy-100 py-2"><a href={homeHref} class="block py-2 text-sm font-semibold leading-snug text-navy-900">{ui.breadcrumbHome}</a></div>
         {choix && <div class="border-b border-navy-100 py-3"><label class="block text-sm font-semibold text-navy-900">{choix.label}
           <select data-choix-nav class="mt-2 block h-12 w-full cursor-pointer rounded-lg border border-accent-500 bg-white px-3 text-base font-normal text-navy-900">
             <option value="">{choix.choisir}</option>{choix.options.map((o) => <option value={o.href} selected={o.href === pathname}>{o.label}</option>)}</select></label></div>}
+        <div class="flex flex-wrap gap-2 border-b border-navy-100 py-3 min-[480px]:hidden">{otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} hreflang={l} lang={LANG_TAGS[l]} class="rounded-lg border border-navy-300 px-3 py-2 text-sm font-medium text-navy-800">{t(l).langName}</a>)}</div>
         {cats.map((cat) => (
           <details name="menu" class="group border-b border-navy-100 py-2">
             <summary class="flex w-full cursor-pointer list-none items-center justify-between gap-3 py-2 text-start text-sm font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><span class="min-w-0 [overflow-wrap:anywhere]">{cat.label}{cat.sub && <span class="block text-xs font-normal text-navy-600">{cat.sub}</span>}</span><svg class="h-4 w-4 shrink-0 text-navy-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>

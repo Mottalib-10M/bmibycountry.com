@@ -17,6 +17,8 @@ export interface ToolOut {
   rows: Array<[string, string, number?]>;
   table?: { caption?: string; headers: string[]; rows: string[][]; align?: Array<'l' | 'r'> };
   note?: string;
+  /** The table under the tool already gives every row: the result card skips them (mini-simulators, which have no table, keep them). */
+  rowsInTable?: boolean;
   /** Bold line right under the result. */
   alert?: string;
 }

@@ -152,7 +152,9 @@ main details h2 { border-bottom: 0; padding-bottom: 0; }
 /* Encadré. */
 .boxnote { border-inline-start: 4px solid var(--color-second); background: var(--color-accent-50); padding: 0.9rem 1.1rem; margin: 1.5rem 0; }
 .boxnote > .boxnote-title { font-weight: 700; color: var(--color-accent-700); margin: 0 0 .25rem; }
-.prose .not-prose table { margin-top: 0; margin-bottom: 0; }
+/* Les règles .prose p / table / td du gabarit, hors couche, passaient devant les classes des outils : on rend la main aux classes. */
+.prose .not-prose :is(p, table, th, td) { margin: revert-layer; padding: revert-layer; font-size: revert-layer; }
+.prose h2 { border-top: 0; padding-top: 0; margin-top: 1.9em; }
 /* Arabe (/ar/) : Noto Sans Arabic pour le texte, Noto Naskh Arabic pour les titres, chiffres latins. */
 @font-face { font-family: 'Noto Naskh Arabic'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/naskh-arabic-var.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
 @font-face { font-family: 'Noto Sans Arabic'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/sans-arabic-var.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }

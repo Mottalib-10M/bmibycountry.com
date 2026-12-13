@@ -67,7 +67,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
       result={(<>
         <Head label={out.label} value={out.value} sub={out.sub} />
         {out.alert && <p data-alerte role="note" className="mt-3 border-s-4 border-amber-500 ps-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
-        <Rows rows={out.rows.map(([l, x]) => [l, x])} />
+        {!(out.rowsInTable && out.table) && <Rows rows={out.rows.map(([l, x]) => [l, x])} />}
         {out.note && <p className="mt-3 text-sm text-navy-700" dangerouslySetInnerHTML={{ __html: out.note }} />}
         <ShareRow methodHref={methodHref} lang={lang} />
       </>)}

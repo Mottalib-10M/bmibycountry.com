@@ -9,7 +9,7 @@ interface Props { id: string; label: string; value: number; onChange: (v: number
 
 /** Marge droite selon la longueur de l'unité : `pr-14` fixe laissait « €/month » recouvrir le dernier chiffre tapé
  *  (défauts 40, 46 ; correctif de visabyincome.com 66cd81d). */
-export const margeUnite = (unit: string) => `${unit.length * 0.5 + 1.25}rem`;
+export const margeUnite = (unit: string) => `${unit.length * 0.65 + 1.5}rem`;
 
 export default function NumberField({ id, label, value, onChange, unit = '', min = 0, max = 10_000_000, help, className = '', decimals = 0, lang, groupe = true }: Props) {
   const [focused, setFocused] = useState(false);
