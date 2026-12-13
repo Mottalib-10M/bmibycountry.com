@@ -43,6 +43,7 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -110,8 +111,10 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
          en file AVANT le script, donc Clarity ne pose aucun cookie (_clck, _clsk, MUID, CLID),
          donne un identifiant par page vue et ne relie pas les sessions. Mesure technique et
          anonyme de la stabilité (erreurs, performances, clics inopérants), contenu masqué. */}
+    {/* Site de santé (2026-12-14) : Clarity ne se charge pas quand l'adresse porte des valeurs (lien partagé), et la saisie
+         n'écrit jamais dans l'adresse (SpecTool) : Clarity, chargé au premier geste, la lirait sinon. */}
     {CLARITY_ID && CONSENT_MODE === 'none' && (
-      <script is:inline set:html={`(function(){window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});window.__differer('https://www.clarity.ms/tag/${CLARITY_ID}');})();`} />
+      <script is:inline set:html={`if(!location.search){(function(){window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});window.__differer('https://www.clarity.ms/tag/${CLARITY_ID}');})();}`} />
     )}
     {/* Régimes 'opt-in' / 'notice' (anciens) : Clarity ne se charge qu'avec un choix favorable
          (ou par défaut en 'notice'). Sans cela, seule une file d'attente vide existe. */}

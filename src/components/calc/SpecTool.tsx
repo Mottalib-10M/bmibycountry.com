@@ -1,6 +1,7 @@
 /**
  * Renders one declarative calculator (src/lib/tool-specs.ts): fields on the left, the result card on the
- * right (data-resultat), folded advanced options, a share link written only after a user action.
+ * right (data-resultat), folded advanced options, a share link built only when the reader copies it: health values are
+ * never written to the page address, where an audience tool could read them.
  * First render = build defaults; after mount, `now` inputs take the visitor's current month and a
  * shared link is read (RECETTE §17.5).
  */
@@ -9,7 +10,7 @@ import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { Head, Rows, Shell } from './kit';
 import { Choice, ShareRow } from './parts';
-import { readParams, updateURL } from '../../lib/url-state';
+import { readParams } from '../../lib/url-state';
 import { getTool } from '../../lib/tool-specs';
 import type { Input, V } from '../../lib/tool-types';
 import type { Lang } from '../../lib/format';
@@ -39,7 +40,6 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
     }
     setV(next);
   }, []);
-  useEffect(() => updateURL(v as Record<string, string | number>), [v]);
   const out = useMemo(() => spec.run(v), [v, spec]);
   const set = (id: string) => (x: number | string) => { setTouched((o) => ({ ...o, [id]: true })); setV((o) => ({ ...o, [id]: x })); };
   const field = (i: Input) => {
@@ -69,7 +69,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't', lang =
         {out.alert && <p data-alerte role="note" className="mt-3 border-s-4 border-amber-500 ps-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
         {!(out.rowsInTable && out.table) && <Rows rows={out.rows.map(([l, x]) => [l, x])} />}
         {out.note && <p className="mt-3 text-sm text-navy-700" dangerouslySetInnerHTML={{ __html: out.note }} />}
-        <ShareRow methodHref={methodHref} lang={lang} />
+        <ShareRow methodHref={methodHref} lang={lang} values={v as Record<string, string | number>} />
       </>)}
       after={out.table && (
         <div className="mt-5 overflow-x-auto">

@@ -9,11 +9,12 @@ const description = 'Titular, responsable de contenidos, alojamiento, ausencia d
 ---
 {/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
-     les marqueurs site:debut et site:fin. */}
+     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée
+     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}
 <PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Aviso legal' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Aviso legal</h1>
-    <p>Información exigida por el artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), para {SITE_URL}.</p>
+    <p>Información sobre el titular de {SITE_URL}.</p>
     <h2>Titular del sitio</h2>
     <LegalIdentity lang={lang} />
     <p>Responsable de los contenidos: {AUTHOR_NAME}.</p>
