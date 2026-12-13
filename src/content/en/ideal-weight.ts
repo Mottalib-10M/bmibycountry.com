@@ -22,7 +22,7 @@ const x: PageText = {
     const fm = (s: 'm' | 'f') => hs.map((c) => [h.cm(c), ...h.FORMULA_IDS.map((id) => h.kg(h.idealOne(id, s, c))), h.kg(h.standardWeight(c))]);
     const hd = ['Height', ...h.FORMULA_IDS.map((id) => h.formula(id).replace(/ \(\d+\)/, '')), 'BMI 22'];
     return `
-<h2>The four formulas</h2>
+<h2>The four formulas of the ideal weight calculator</h2>
 <ul>
 ${h.FORMULA_IDS.map((id) => { const s = h.P.ideal.formulas[id]; return `<li><strong>${h.formula(id)}</strong>: men ${s.m[0]} ${s.unit} + ${s.m[1]} ${s.unit} per inch over five feet; women ${s.f[0]} ${s.unit} + ${s.f[1]} ${s.unit} per inch.</li>`; }).join('\n')}
 </ul>

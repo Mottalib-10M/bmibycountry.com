@@ -10,7 +10,10 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-31';
+/** Date du dernier vrai changement du contenu, écrite par scripts/date-maj.mjs avant chaque build (IV.8.2). Jamais à la main. */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Variante de squelette 1-3 (pied de page, place de la FAQ et des sources), tirée du domaine comme dans new-site.py. */
+export const TRAME_VARIANTE = 1;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of BMI and ideal weight tools built on official national cut-offs", "es": "Editor independiente de herramientas de IMC y peso ideal basadas en los umbrales oficiales de cada país", "ar": "ناشر مستقل لأدوات مؤشر كتلة الجسم والوزن المثالي المبنية على العتبات الرسمية لكل بلد", "ja": "各国の公式基準にもとづくBMI・標準体重ツールを制作する独立系の発行者"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners is an independent publisher based in France. On this site it sets the BMI cut-offs published by the WHO, national health ministries and obesity societies (China, Japan, Korea, India, the UK's NICE) side by side, and turns the classic ideal-weight formulas into tools that run in your browser. It is not a medical practice and gives no diagnosis.", "es": "Radif Partners es un editor independiente con sede en Francia. En este sitio reúne los umbrales de IMC que publican la OMS, los ministerios de sanidad y las sociedades de obesidad de varios países (China, Japón, Corea, India, el NICE británico) y convierte las fórmulas clásicas del peso ideal en herramientas que funcionan en su navegador. No es una consulta médica ni emite diagnósticos.", "ar": "Radif Partners ناشر مستقل مقره فرنسا. يضع في هذا الموقع عتبات مؤشر كتلة الجسم التي تنشرها منظمة الصحة العالمية ووزارات الصحة وجمعيات السمنة في عدة بلدان (الصين واليابان وكوريا والهند وهيئة NICE البريطانية) جنبًا إلى جنب، ويحوّل معادلات الوزن المثالي المعروفة إلى أدوات تعمل في متصفحك. ليس عيادة طبية ولا يقدّم تشخيصًا.", "ja": "Radif Partnersはフランスに拠点を置く独立系の発行者です。本サイトでは、WHO、各国の保健当局や肥満学会（中国、日本、韓国、インド、英国NICE）が公表するBMIの判定基準を並べて示し、標準体重の代表的な計算式をブラウザ上で動くツールにしています。医療機関ではなく、診断は行いません。"};

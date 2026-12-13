@@ -6,7 +6,7 @@ const x: PageText = {
   title: 'BMI Cut-offs by Country 2026: Eight Official Scales Compared',
   description: 'BMI cut-offs by country in 2026: the WHO scale, NICE in the UK, Japan, China, Korea, India and the WHO Asian points, with the year and body behind each.',
   h1: 'BMI cut-offs by country',
-  intro: 'Choose a country or background and a height: the calculator gives the healthy weight and the weights where each scale places overweight and obesity.',
+  intro: `Choose a country and a height, since BMI cut-offs change by country, to see the healthy weight and where overweight and obesity start.`,
   resume: `Eight scales cover almost every official use of BMI for adults in 2026. The World Health Organization’s classification of 2000 is the default in Europe, the Americas, Africa, Oceania and the Middle East: overweight from ${K.dec(K.overFrom('who'), 0)}, obesity from ${K.dec(K.obeseFrom('who'), 0)}. The WHO expert consultation of 2004 added action points for Asian populations at ${K.dec(K.overFrom('whoAsia'), 0)} and ${K.dec(K.obeseFrom('whoAsia'), 1)}. The United Kingdom follows WHO for people of white European background and uses those lower points for people of Asian, Middle Eastern or Black background, under NICE guideline NG246. Japan’s grades place obesity at ${K.dec(K.obeseFrom('japan'), 0)} with no overweight step. China’s standard of 2013 sets ${K.dec(K.overFrom('china'), 0)} and ${K.dec(K.obeseFrom('china'), 0)}. Korea’s guideline of 2022 and India’s consensus of 2009 both use ${K.dec(K.overFrom('korea'), 0)} and ${K.dec(K.obeseFrom('korea'), 0)}. Every scale agrees that ${K.band('who', 'under')} is underweight, India excepted at ${K.dec(K.P.norms.india.bands[0].upTo as number, 0)}, and that ${K.dec(K.P.norms.who.bands[0].upTo as number, 1)} to ${K.dec(K.overFrom('korea') - 0.1, 1)} is healthy. The disagreement lies between ${K.dec(K.overFrom('korea'), 0)} and ${K.dec(K.obeseFrom('who'), 0)}.`,
   faqs: [
     { q: 'Which countries use the WHO BMI scale?', a: 'Most of them. The United States, Canada, the European Union countries, Australia, New Zealand, Latin America, Africa and the Gulf states use the WHO bands as written, sometimes with a national name for each class. The exceptions on this page are those that published their own lines: Japan, China, Korea and India, plus the UK for some backgrounds.' },
@@ -28,7 +28,7 @@ const x: PageText = {
     const H = 170;
     const w = h.NORM_ORDER.map((n) => [h.normShort(n), h.kg(h.healthy(n, H).max), h.hasOver(n) ? h.kg(h.weightFrom(h.overFrom(n), H)) : 'no band', h.kg(h.weightFrom(h.obeseFrom(n), H))]);
     return `
-<h2>All the cut-offs in one table</h2>
+<h2>BMI cut-offs by country in one table</h2>
 ${h.cutTable(undefined, 'Adult BMI bands, kg/m².')}
 <h2>Who sets each scale, and for whom</h2>
 ${h.table(['Scale', 'Published by', 'Version', 'Used for'], rows, undefined, ['l', 'l', 'r', 'l'])}

@@ -27,13 +27,15 @@ const arg = { ...(def.toolArg ?? {}), ...(page.toolArg ?? {}) };
 const line = ({ en: 'official cut-offs of 2026 · a screening figure, not a diagnosis', es: 'umbrales oficiales de 2026 · un cribado, no un diagnóstico', ar: 'العتبات الرسمية لعام 2026 · فحص أولي لا تشخيص', ja: '2026年の公式基準 · 診断ではなく目安です' })[lang];
 ---
 <PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={page.faqs} related={related} sources={sources} breadcrumbs={[{ label: group.long[lang] }, { label: page.nav }]}>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-3">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{page.h1}</h1>
+      <p class="mt-2 text-base text-white sm:text-lg">{page.intro}</p>
+      <div data-outil data-chrome class="mt-4 rounded-xl border-t-[6px] border-second bg-white text-navy-900"><Tool kind={def.tool} arg={Object.keys(arg).length ? arg : undefined} idPrefix={`p${def.order}`} lang={lang} /></div>
+      <p class="mt-3 text-sm text-white">{ui.reviewedBy} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a> · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · {line}</p>
+    </div>
+  </section>
   <article>
-    <header class="mb-4">
-      <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{page.h1}</h1>
-      <p class="mt-2 text-base text-navy-700 sm:text-lg">{page.intro}</p>
-    </header>
-    <div data-outil data-chrome class="mb-4"><Tool kind={def.tool} arg={Object.keys(arg).length ? arg : undefined} idPrefix={`p${def.order}`} lang={lang} /></div>
-    <p class="mb-6 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a> · {line}</p>
     <Clamp text={page.resume} lang={lang} id={`clamp-${def.id}`} class="mb-8" />
     <Body html={page.body(helpers(lang))} path={path} lang={lang} />
   </article>

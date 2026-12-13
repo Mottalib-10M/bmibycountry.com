@@ -9,7 +9,7 @@ const x: PageText = {
   title: 'BMI Calculator for Women 2026: Official Ranges by Country',
   description: 'BMI calculator for women in 2026: the cut-offs used in each country, the healthy weight at your height, and what changes with pregnancy, menopause and age.',
   h1: 'BMI calculator for women',
-  intro: 'Enter your height and weight to see your BMI under eight official scales and the healthy weight range at your height.',
+  intro: `This BMI calculator for women reads your result on eight official scales and gives the healthy weight range at your height.`,
   resume: `Adult women and men share the same BMI cut-offs on every official scale: normal weight is ${K.band('who', 'normal')} under WHO, ${K.band('whoAsia', 'normal')} under the Asian action points, ${K.band('china', 'normal')} in China. What differs is the body behind the figure. At the same BMI, women carry on average more fat and less muscle than men, so a woman with a BMI of 24 has more body fat than a man with the same figure; the cut-offs do not correct for it. For a woman of ${K.cm(H)}, the median height of many European countries, the healthy weight runs from ${K.wRange(hw.min, hw.max)} under WHO and from ${K.wRange(ha.min, ha.max)} under the Asian points; the four ideal-weight formulas give ${K.wRange(id.min, id.max)}. BMI does not apply during pregnancy, when weight gain is judged against the BMI before pregnancy. After menopause, fat moves towards the waist, which is why a waist under half your height matters as much as BMI at that age.`,
   faqs: [
     { q: 'Is there a different BMI chart for women?', a: 'Not for adults. WHO, NICE and the national scales of Japan, China, Korea and India all use the same cut-offs for women and men from eighteen. The sex only enters the calculation for children, whose BMI is compared with girls or boys of the same age, and in the ideal-weight formulas, which give women a lower base weight.' },
@@ -26,7 +26,7 @@ const x: PageText = {
 ${h.table(['Height', 'Healthy, WHO', 'Healthy, Asian points', 'BMI 22'], rows, undefined, ['l', 'r', 'r', 'r'])}
 <h2>Same figure, more body fat</h2>
 <p>BMI counts kilograms, not what they are made of. Measured with scanners, women have roughly ten percentage points more body fat than men at the same BMI, mostly on the hips and thighs before menopause. That fat carries less risk than fat around the organs, which partly explains why the cut-offs work for both sexes. But it also means that a woman who exercises hard, with more muscle than average, may read slightly high, and that a woman with little muscle can read normal with too much fat.</p>
-<h2>Three moments when BMI needs care</h2>
+<h2>Three moments when a BMI calculator needs care for women</h2>
 <h3>Pregnancy</h3>
 <p>BMI is not used during pregnancy. The BMI before pregnancy sets the expected weight gain, which your midwife or doctor will discuss with you.</p>
 <h3>After a birth and while breastfeeding</h3>

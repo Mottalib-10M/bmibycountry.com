@@ -23,7 +23,7 @@ const x: PageText = {
     const fm = (s: 'm' | 'f') => hs.map((c) => [h.cm(c), ...h.FORMULA_IDS.map((id) => h.kg(h.idealOne(id, s, c))), h.kg(h.standardWeight(c))]);
     const hd = ['Estatura', ...h.FORMULA_IDS.map((id) => h.formula(id).replace(/ \(\d+\)/, '')), 'IMC 22'];
     return `
-<h2>Las cuatro fórmulas</h2>
+<h2>Peso ideal: las cuatro fórmulas</h2>
 <ul>
 ${h.FORMULA_IDS.map((id) => { const s = h.P.ideal.formulas[id]; return `<li><strong>${h.formula(id)}</strong>: hombres ${h.dec(s.m[0], 2)} ${s.unit} + ${h.dec(s.m[1], 2)} ${s.unit} por pulgada por encima de cinco pies; mujeres ${h.dec(s.f[0], 2)} ${s.unit} + ${h.dec(s.f[1], 2)} ${s.unit} por pulgada.</li>`; }).join('\n')}
 </ul>

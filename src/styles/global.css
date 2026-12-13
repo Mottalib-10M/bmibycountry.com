@@ -6,6 +6,7 @@
 @theme {
   --color-navy-50: #f8fafc; --color-navy-100: #f1f5f9; --color-navy-200: #e2e8f0; --color-navy-300: #cbd5e1; --color-navy-400: #94a3b8; --color-navy-500: #64748b; --color-navy-600: #475569; --color-navy-700: #334155; --color-navy-800: #1e293b; --color-navy-900: #0f172a; --color-navy-950: #020617;
   --color-accent-50: #eff5fb; --color-accent-100: #dae9f6; --color-accent-200: #b5d3ed; --color-accent-300: #83b6e2; --color-accent-400: #5299d6; --color-accent-500: #1D4F7A; --color-accent-600: #194368; --color-accent-700: #143755; --color-accent-800: #102c44; --color-accent-900: #0d2336;
+  --color-second: #F2A33A; --color-dark: #0D2336;
   --color-success: #15803d; --color-warning: #b45309; --color-error: #dc2626;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -23,6 +24,11 @@ html { font-size: 17px; } body { line-height: 1.65; } .tabular-nums { font-varia
 
 /* Titres : césure selon la langue de la page, jamais de débordement sur mobile (RECETTE §10.3). */
 h1, h2, h3, h4 { overflow-wrap: break-word; }
+/* Césure seulement là où les mots composés débordent (« Versicherungspflichtverhältnis ») ; en anglais elle coupait « bid-ding » (sg-car-cost, 2026-10-24). */
+:is(:lang(de), :lang(fi), :lang(sv), :lang(da), :lang(nb), :lang(no), :lang(is), :lang(hu), :lang(et)) :is(h1, h2, h3, h4) { hyphens: auto; }
+/* 2026-12-12 (efietswijzer.nl, testeurs naïfs) : pas de césure automatique dans les titres néerlandais (« wel-ke »,
+   « actie-radius ») ; le mot passe à la ligne, overflow-wrap reste le filet contre le débordement à 390 px. */
+:lang(nl) :is(h1, h2, h3, h4) { hyphens: manual; overflow-wrap: break-word; }
 
 /* Rythme vertical (RECETTE §10.3) : le contenu ne touche jamais le calculateur. */
 .rechner { margin-bottom: 3rem; }
@@ -41,6 +47,40 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .tableau-defile.fin { box-shadow: none; }
 }
 
+/* Fiches empilées (testeurs naïfs du 2026-11-08, lib/tableaux.ts) : le défilement avec ombre ne
+   suffisait pas, trois testeurs sur trois lisaient « $2,00( » au bord sans faire glisser. Sous
+   768 px, un tableau de 3 colonnes ou plus, ou qui déborde (classe .empile posée au build par
+   ContentTable / tableHtml ou par le script de BaseLayout), devient une fiche par ligne : la première cellule en titre, chaque autre valeur précédée du nom
+   de sa colonne (data-label). En-tête gardé pour les lecteurs d'écran. Un tableau de deux
+   colonnes qui tient dans l'écran n'est pas touché. */
+@media (max-width: 767px) {
+  main table.empile, main :not(.overflow-x-auto) > table.empile { display: block; overflow: visible; box-shadow: none; width: 100%; }
+  table.empile thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  table.empile caption { display: block; text-align: left; }
+  table.empile tbody, table.empile tr, table.empile :is(td, th) { display: block; width: 100%; }
+  table.empile tr { border-bottom: 1px solid var(--color-navy-200); padding: .55rem 0; }
+  table.empile :is(td, th) { border: 0; padding: .15rem 0; text-align: left; background: transparent; }
+  table.empile :is(td, th):first-child { font-weight: 600; color: var(--color-navy-900); }
+  table.empile :is(td, th):not(:first-child) { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; text-align: right; }
+  table.empile :is(td, th):not(:first-child)::before { content: attr(data-label); flex: 0 1 55%; text-align: left; font-weight: 500; color: var(--color-navy-600); }
+  table.empile :is(td, th):not(:first-child):is([data-label=""], :not([data-label]))::before { content: none; }
+  .overflow-x-auto:has(> table.empile) { overflow: visible; box-shadow: none; }
+  /* Texte long dans une fiche (data-long, lib/tableaux.ts ; testeurs naïfs du 2026-11-14) : sous son libellé, à gauche. */
+  table.empile td[data-long]:not(:first-child) { display: block; text-align: left; }
+  table.empile td[data-long]:not(:first-child)::before { display: block; }
+  /* Titre de la fiche (lib/tableaux.ts, ficheTitre) : un rang ou un nombre seul en 1re colonne cède le titre à la
+     colonne suivante (data-titre="2") et reste dans la fiche avec son libellé ; un nombre qui reste titre garde le
+     nom de sa colonne devant lui (« Personas: 3 »). */
+  table.empile[data-titre] tr { display: flex; flex-direction: column; }
+  table.empile[data-titre] :is(td, th):nth-child(2) { order: -1; display: block; text-align: left; font-weight: 600; color: var(--color-navy-900); }
+  table.empile[data-titre] :is(td, th):nth-child(2)::before { content: none; }
+  table.empile[data-titre] :is(td, th):first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; text-align: right; font-weight: 400; color: var(--color-navy-700); }
+  table.empile[data-titre] :is(td, th):first-child::before { content: attr(data-label); flex: 0 1 55%; text-align: left; font-weight: 500; color: var(--color-navy-600); }
+  table.empile[data-titre] :is(td, th):first-child:empty { display: none; } /* ligne de total sans rang */
+  table.empile:not([data-titre]) :is(td, th):first-child:not([data-label=""])[data-label]::before { content: attr(data-label) ": "; font-weight: 500; color: var(--color-navy-600); }
+  :lang(fr) table.empile:not([data-titre]) :is(td, th):first-child:not([data-label=""])[data-label]::before { content: attr(data-label) "\00a0: "; }
+}
+
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
    d'aide, celle du champ de gauche s'étend sur toute la rangée au lieu de s'enrouler sur 3 à 8
    lignes dans une demi-colonne. La rangée sert de conteneur (100cqw = sa largeur exacte) et les
@@ -51,6 +91,12 @@ form .grid-cols-\[1fr_auto\] { grid-template-columns: minmax(0, 1fr) auto; }
 form :is(.grid-cols-2, .grid-cols-\[1fr_auto\]) > * { grid-template-columns: minmax(0, 1fr); }
 form :is(.grid-cols-2, .grid-cols-\[1fr_auto\]) > :first-child > [id$="-help"] { width: 100cqw; }
 form :is(.grid-cols-2, .grid-cols-\[1fr_auto\]):has(> :nth-child(2) [id$="-help"]) > :first-child > [id$="-help"] { width: auto; }
+/* Sous 640 px, un champ par ligne (check-premier-ecran) : les grilles de formulaire
+   en grid-cols-2 passent sur une colonne, même sans préfixe sm: dans le composant. */
+@media (max-width: 639.98px) { form .grid-cols-2 { grid-template-columns: minmax(0, 1fr); } }
+/* §17.2 (2026-11-29, 23 sites sur 29) : formulaire long à côté d'un résultat court : le résultat suit la lecture
+   au lieu de laisser un grand vide ; seulement sur un écran assez haut pour le montrer en entier. */
+@media (min-width: 640px) and (min-height: 700px) { .rechner-mini [data-resultat-mini] { position: sticky; top: 5rem; align-self: start; max-height: calc(100vh - 6rem); overflow-y: auto; } }
 
 /* §10.2 : la typographie porte le design. Titres en serif, corps en sans-serif ;
    tableaux de style journal (filet sous l'en-tete, pas de bordures verticales,
@@ -61,32 +107,52 @@ h1 { font-weight: 700; } h2 { font-weight: 650; } h3 { font-weight: 600; }
 .prose thead th, table.journal thead th { font-variant: small-caps; letter-spacing: .02em; border-bottom: 1px solid var(--color-navy-300); background: transparent; }
 .prose td, .prose th, table.journal td, table.journal th { border-left: 0; border-right: 0; }
 
+/* Résumé replié (Clamp.astro, RECETTE §26 et testeurs naïfs du 2026-11-08) : UN <p> dans le HTML ;
+   l'écran montre au moins deux phrases entières, « Lire tout le paragraphe » déplie la suite sans
+   JavaScript. check-premier-ecran vérifie que ces règles sont là. */
 @layer components {
-  /* Folded lead (RECETTE §26, 2026-10-02): ONE <p> in the HTML; the screen shows the first sentence,
-     "Read the full answer" unfolds the rest without JavaScript. */
   .clamp { position: relative; }
   .clamp-rest { display: none; }
   .clamp-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .clamp-toggle:checked ~ p .clamp-rest { display: inline; }
   .clamp-toggle:checked ~ .clamp-more { display: none; }
-  .clamp-more { display: inline-block; cursor: pointer; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
-  .clamp-toggle:focus-visible ~ .clamp-more { outline: 2px solid #111827; outline-offset: 3px; }
-  /* Long text in accordions: the text stays in the HTML, the screen shows the titles. */
-  .fold { border-top: 1px solid var(--color-navy-200); }
-  .fold > summary { cursor: pointer; list-style: none; padding: 0.9rem 0; font-family: var(--font-serif, serif); font-size: 1.2rem; font-weight: 650; color: var(--color-navy-900); }
-  .fold > summary::-webkit-details-marker { display: none; }
-  .fold > summary::after { content: '+'; float: right; color: var(--color-navy-600); }
-  .fold[open] > summary::after { content: '\2013'; }
-  .fold > summary > .fold-h { display: inline; font: inherit; margin: 0; color: inherit; }
-  /* Ledger note: a rule on the left, a faint tint, small-caps title. */
-  .boxnote { border-left: 3px solid var(--color-accent-500); background: var(--color-accent-50); padding: 0.9rem 1.1rem; margin: 1.5rem 0; }
-  .boxnote > .boxnote-title { font-variant: small-caps; letter-spacing: .03em; font-weight: 700; color: var(--color-accent-700); margin: 0 0 .25rem; }
-  /* Price ledger: the figure first, the range under it. */
-  .ledger-figure { font-family: var(--font-serif); font-weight: 700; font-size: 2.4rem; line-height: 1.1; color: var(--color-navy-900); font-variant-numeric: tabular-nums; }
-  .ledger-range { font-variant-numeric: tabular-nums; color: var(--color-navy-700); }
+  .clamp-more { display: inline-block; cursor: pointer; margin-top: .25rem; font-size: .875rem; font-weight: 600; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
+  .clamp-toggle:focus-visible ~ .clamp-more { outline: 2px solid var(--color-accent-500); outline-offset: 3px; }
 }
-.prose .not-prose table { margin-top: 0; margin-bottom: 0; }
 
+/* Lisibilité des aides et des résultats (testeurs naïfs du 2026-11-10, 11 sites sur 11) : le texte
+   d'aide en text-xs gris clair (navy-500) n'était pas lu par le testeur de 61 ans, et les tableaux de
+   résultat coupaient les libellés sur 3 ou 4 lignes au téléphone. Aides de champ, hypothèses et note
+   de résultat passent à 15 px en navy-700 ; sous 480 px, chaque ligne de résultat met le libellé sur
+   toute la largeur et la valeur dessous, en gras. Les alertes de saisie (role="status") gardent leur style. */
+p[id$="-help"]:not([role="status"]), [data-fixe], [data-actuellement], [aria-live] > p.text-xs:not([data-exemple]) {
+  font-size: .9375rem; line-height: 1.45; color: var(--color-navy-700);
+}
+@media (max-width: 479px) {
+  [aria-live] table tr:has(> td + td) { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  [aria-live] table tr > td:first-child:not(:only-child) { flex: 1 1 100%; padding-bottom: 0; padding-right: 0; hyphens: manual; overflow-wrap: normal; }
+  [aria-live] table tr:has(> td + td) { border-top: 1px solid var(--color-navy-200); padding: .3rem 0; }
+  [aria-live] table tr > td + td { flex: 1 1 100%; padding-top: .1rem; text-align: left; font-weight: 600; }
+}
+
+/* Texte long dans un tableau (data-long, lib/tableaux.ts) : jamais aligné à droite, même dans une colonne de chiffres
+   (testeurs naïfs du 2026-11-14, MASTERFACTORY §17.9). */
+main td[data-long] { text-align: left; }
+
+/* Champs en subgrid : quand le formulaire est étiré à la hauteur du résultat voisin, ses rangées ne doivent pas s'étirer (trous entre libellé, case et aide). */
+:where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
+/* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
+.grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* Charte (§10.5) : fil d'Ariane dans le bandeau du titre, titres de section soulignés. */
+main:has(.hero) > .fil { background: var(--color-accent-500); }
+main:has(.hero) > .fil :is(ol, a, span, p, time) { color: #fff; }
+main :is(.prose, section, aside, div) > h2 { padding-bottom: .3rem; border-bottom: 3px solid var(--color-second); }
+main details h2 { border-bottom: 0; padding-bottom: 0; }
+/* Encadré. */
+.boxnote { border-inline-start: 4px solid var(--color-second); background: var(--color-accent-50); padding: 0.9rem 1.1rem; margin: 1.5rem 0; }
+.boxnote > .boxnote-title { font-weight: 700; color: var(--color-accent-700); margin: 0 0 .25rem; }
+.prose .not-prose table { margin-top: 0; margin-bottom: 0; }
 /* Arabe (/ar/) : Noto Sans Arabic pour le texte, Noto Naskh Arabic pour les titres, chiffres latins. */
 @font-face { font-family: 'Noto Naskh Arabic'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/naskh-arabic-var.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
 @font-face { font-family: 'Noto Sans Arabic'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/sans-arabic-var.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
@@ -97,7 +163,7 @@ html[dir="rtl"] .skip-link { left: auto; right: 50%; transform: translateX(50%);
 html[dir="rtl"] .callout { border-left: 0; border-right: 4px solid; }
 html[dir="rtl"] .prose :is(ul, ol) { padding-left: 0; padding-right: 1.6em; }
 html[dir="rtl"] .prose :is(th, td) { text-align: right; }
-html[dir="rtl"] .boxnote { border-left: 0; border-right: 3px solid var(--color-accent-500); }
+html[dir="rtl"] .boxnote { border-left: 0; border-right: 4px solid var(--color-second); }
 
 /* Japonais (/ja/) : polices du système (Hiragino, Yu Gothic, Noto Sans JP), aucune police externe. */
 html[lang^="ja"] body { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', Meiryo, system-ui, sans-serif; line-height: 1.85; }
@@ -105,3 +171,7 @@ html[lang^="ja"] :is(h1, h2, h3, h4, .font-serif) { font-family: 'Hiragino Minch
 html[lang^="ja"] .prose thead th, html[lang^="ja"] table.journal thead th { font-variant: normal; }
 /* Ligne de la norme retenue dans le comparateur. */
 tr.is-primary td { font-weight: 600; background: var(--color-accent-50); }
+/* Le noyau de la trame aligne les valeurs « à droite » : en arabe, la fin de ligne est à gauche. */
+html[dir="rtl"] main :is(table, p) .text-right, html[dir="rtl"] main td.text-right { text-align: left; }
+html[dir="rtl"] main .text-left { text-align: right; }
+@media (max-width: 767px) { html[dir="rtl"] table.empile :is(td, th, caption) { text-align: right !important; } html[dir="rtl"] table.empile :is(td, th):not(:first-child) { text-align: left !important; } html[dir="rtl"] table.empile :is(td, th)::before { text-align: right !important; } }

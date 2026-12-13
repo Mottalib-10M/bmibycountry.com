@@ -6,7 +6,7 @@ const x: PageText = {
   title: '肥満度・国別BMI基準 2026｜日本と世界8基準の判定を比較',
   description: '肥満度の判定基準を国別に比較（2026年版）。日本肥満学会、WHO、英国NICE、中国、韓国、インド、WHOアジアの目安を、発表機関・年・身長ごとの体重とともに整理しました。',
   h1: '国別のBMI基準（肥満度の判定）',
-  intro: '国またはルーツと身長を選ぶと、普通体重の範囲と、各基準で過体重・肥満が始まる体重を表示します。',
+  intro: `肥満度を分けるBMI基準は国別に違います。国またはルーツと身長を選ぶと、普通体重の範囲と、過体重・肥満が始まる体重を表示します。`,
   resume: `2026年時点で、成人のBMIを公的に判定する基準は、ほぼ次の八つに整理できます。2000年のWHOの分類は、欧米、アフリカ、オセアニア、中東で標準として使われ、過体重は${K.dec(K.overFrom('who'), 0)}から、肥満は${K.dec(K.obeseFrom('who'), 0)}からです。2004年のWHO専門家協議は、アジアの集団向けに${K.dec(K.overFrom('whoAsia'), 0)}と${K.dec(K.obeseFrom('whoAsia'), 1)}の目安を加えました。英国はNICEガイドラインNG246により、欧州系の人にはWHOの区分を、アジア系、中東系、アフリカ系の人にはこの低い目安を使います。日本の肥満度分類（日本肥満学会）は過体重の段階を設けず、${K.dec(K.obeseFrom('japan'), 0)}から肥満（1度）とします。中国の2013年の標準は${K.dec(K.overFrom('china'), 0)}と${K.dec(K.obeseFrom('china'), 0)}、韓国の2022年のガイドラインと2009年のインドのコンセンサスはどちらも${K.dec(K.overFrom('korea'), 0)}と${K.dec(K.obeseFrom('korea'), 0)}です。低体重（やせ）を${K.band('who', 'under')}とする点はインド（${K.dec(K.P.norms.india.bands[0].upTo as number, 0)}未満）を除いて共通で、${K.dec(K.P.norms.who.bands[0].upTo as number, 1)}〜${K.dec(K.overFrom('korea') - 0.1, 1)}が普通体重である点もすべての基準で一致します。意見が分かれるのは${K.dec(K.overFrom('korea'), 0)}から${K.dec(K.obeseFrom('who'), 0)}までのあいだで、ここで「普通体重」「過体重」「肥満」のどれと呼ばれるかが国によって変わります。`,
   faqs: [
     { q: 'WHOのBMI基準を使っているのはどの国ですか？', a: '大半の国です。米国、カナダ、欧州連合の国々、オーストラリア、ニュージーランド、中南米、アフリカ、湾岸諸国は、WHOの区分をそのまま、ときには各段階に自国の呼び名をつけて使っています。このページで例外として扱っているのは、独自の線を公表している日本、中国、韓国、インドと、一部のルーツの人に別の線を使う英国です。' },
@@ -29,7 +29,7 @@ const x: PageText = {
     const H = 165;
     const w = h.NORM_ORDER.map((n) => [h.normShort(n), h.kg(h.healthy(n, H).max), h.hasOver(n) ? h.kg(h.weightFrom(h.overFrom(n), H)) : '区分なし', h.kg(h.weightFrom(h.obeseFrom(n), H))]);
     return `
-<h2>すべての基準を一つの表に</h2>
+<h2>国別のBMI基準と肥満度を一つの表に</h2>
 ${h.cutTable(undefined, '成人のBMI区分（kg/m²）')}
 <p>日本の行の「過体重」が「区分なし」になっているのは誤りではありません。日本肥満学会の基準では、普通体重の次がすぐに肥満（1度）だからです。</p>
 <h2>誰が、誰のために決めた基準か</h2>

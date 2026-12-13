@@ -17,5 +17,7 @@ export interface ToolOut {
   rows: Array<[string, string, number?]>;
   table?: { caption?: string; headers: string[]; rows: string[][]; align?: Array<'l' | 'r'> };
   note?: string;
+  /** Bold line right under the result. */
+  alert?: string;
 }
 export interface ToolSpec { inputs: Input[]; run: (v: V) => ToolOut }

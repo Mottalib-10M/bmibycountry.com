@@ -23,18 +23,18 @@ const unitIn = (lang: Lang, a: V): Input => ({ id: 'u', kind: 'choice', label: T
 const heightIns = (lang: Lang, a: V): Input[] => {
   const u = unitsOf(lang);
   return [
-    { id: 'h', label: T(lang)('Height', 'Altura', 'الطول', '身長'), def: N(a.h ?? 170), unit: u.cm, max: P.limits.heightCmMax, decimals: 1, showIf: { id: 'u', is: 'metric' } },
+    { id: 'h', label: T(lang)('Height', 'Altura', 'الطول', '身長'), def: N(a.h ?? P.exemple.valeurs.h), unit: u.cm, max: P.limits.heightCmMax, decimals: 1, showIf: { id: 'u', is: 'metric' } },
     { id: 'ft', label: T(lang)('Height, feet', 'Altura, pies', 'الطول، قدم', '身長（フィート）'), def: N(a.ft ?? 5), unit: 'ft', max: 7, showIf: { id: 'u', is: 'imperial' } },
     { id: 'inch', label: T(lang)('and inches', 'y pulgadas', 'وبوصة', '＋インチ'), def: N(a.inch ?? 7), unit: 'in', max: 11.9, decimals: 1, showIf: { id: 'u', is: 'imperial' } },
   ];
 };
 const weightIns = (lang: Lang, a: V): Input[] => [
-  { id: 'w', label: T(lang)('Weight', 'Peso', 'الوزن', '体重'), def: N(a.w ?? 68), unit: unitsOf(lang).kg, max: P.limits.weightKgMax, decimals: 1, showIf: { id: 'u', is: 'metric' } },
+  { id: 'w', label: T(lang)('Weight', 'Peso', 'الوزن', '体重'), def: N(a.w ?? P.exemple.valeurs.w), unit: unitsOf(lang).kg, max: P.limits.weightKgMax, decimals: 1, showIf: { id: 'u', is: 'metric' } },
   { id: 'lb', label: T(lang)('Weight', 'Peso', 'الوزن', '体重'), def: N(a.lb ?? 150), unit: 'lb', max: Math.round(kgToLb(P.limits.weightKgMax)), decimals: 1, showIf: { id: 'u', is: 'imperial' } },
 ];
-const ageIn = (lang: Lang, a: V, help = true): Input => ({ id: 'age', label: T(lang)('Age', 'Edad', 'العمر', '年齢'), def: N(a.age ?? 35), unit: unitsOf(lang).yr, max: 120, decimals: 1,
+const ageIn = (lang: Lang, a: V, help = true): Input => ({ id: 'age', label: T(lang)('Age', 'Edad', 'العمر', '年齢'), def: N(a.age ?? P.exemple.valeurs.age), unit: unitsOf(lang).yr, max: 120, decimals: 1,
   ...(help ? { help: T(lang)(`Under ${CHILD.adultFromYears}: WHO BMI-for-age from ${CHILD.ageMinYears}.`, `Menos de ${CHILD.adultFromYears}: IMC para la edad de la OMS desde los ${CHILD.ageMinYears}.`, `دون ${CHILD.adultFromYears}: مؤشر العمر لمنظمة الصحة العالمية من ${CHILD.ageMinYears} سنوات.`, `${CHILD.adultFromYears}歳未満はWHOの年齢別BMI（${CHILD.ageMinYears}歳から）。`) } : {}) });
-const sexIn = (lang: Lang, a: V): Input => ({ id: 'sex', kind: 'choice', label: T(lang)('Sex', 'Sexo', 'الجنس', '性別'), def: S(a.sex ?? 'f'), options: (['f', 'm'] as const).map((s) => ({ value: s, label: SEX_NAME[s][lang] })) });
+const sexIn = (lang: Lang, a: V): Input => ({ id: 'sex', kind: 'choice', label: T(lang)('Sex', 'Sexo', 'الجنس', '性別'), def: S(a.sex ?? P.exemple.valeurs.sex), options: (['f', 'm'] as const).map((s) => ({ value: s, label: SEX_NAME[s][lang] })) });
 const originIn = (lang: Lang, a: V, adv = false): Input => ({ id: 'origin', kind: 'select', adv, label: T(lang)('Country or family background', 'País u origen familiar', 'البلد أو الأصل العائلي', '国・ルーツ'), def: S(a.origin ?? defOrigin(lang)), options: ORIGINS.map((o) => ({ value: o, label: ORIGIN_NAME[o][lang] })) });
 
 /** Height in cm and weight in kg from either unit system. */

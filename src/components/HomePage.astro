@@ -23,16 +23,17 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
 const T = { cuts: { en: 'Every official cut-off in one table', es: 'Todos los umbrales oficiales en una tabla', ar: 'كل العتبات الرسمية في جدول واحد', ja: '各国の公式基準を一つの表に' }, pages: { en: 'Charts, groups and ideal weight', es: 'Tablas, grupos y peso ideal', ar: 'الجداول والفئات والوزن المثالي', ja: '表・対象別・標準体重' }, cap: { en: 'BMI bands in kg/m², as each body publishes them.', es: 'Tramos de IMC en kg/m², tal como los publica cada organismo.', ar: 'فئات المؤشر بوحدة كغ/م² كما تنشرها كل جهة.', ja: '各機関が公表しているBMIの区分（kg/m²）。' } };
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
-  <header class="mb-4">
-    <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-    <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
-  </header>
-  <div data-outil data-chrome><Tool kind="bmi" arg={x.toolArg} idPrefix="home" lang={lang} /></div>
-  <p class="mt-3 text-sm text-navy-600">{x.trust} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
+  <section slot="hero" class="hero bg-accent-500 text-white">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-3">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-white sm:text-lg">{x.intro}</p>
+      <div data-outil data-chrome class="mt-4 rounded-xl border-t-[6px] border-second bg-white text-navy-900"><Tool kind="bmi" arg={x.toolArg} idPrefix="home" lang={lang} /></div>
+      <p class="mt-3 text-sm text-white">{x.trust} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('about', lang)} class="underline">{label('about', lang)}</a></p>
+    </div>
+  </section>
+  <Clamp text={x.resume} lang={lang} id="clamp-home" class="mb-8 mt-2" />
 
-  <Clamp text={x.resume} lang={lang} id="clamp-home" class="my-8" />
-
-  <section class="my-10">
+  <section class="my-10 rounded-xl bg-accent-50 p-4 sm:p-6">
     <h2 class="font-serif text-2xl font-bold text-navy-900">{T.cuts[lang]}</h2>
     <Fragment set:html={cutTable(lang, undefined, T.cap[lang])} />
   </section>

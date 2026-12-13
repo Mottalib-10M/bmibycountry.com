@@ -8,7 +8,7 @@ const x: PageText = {
   title: 'BMI 年齢別 2026｜目標とするBMIの範囲（18歳〜75歳以上）',
   description: '年齢別のBMI（2026年版）。成人の判定基準は年齢で変わらない一方、日本人の食事摂取基準2025年版は50歳と65歳で目標とするBMIの下限を引き上げています。',
   h1: '年齢別のBMI',
-  intro: '身長・体重と一緒に年齢を入れると、その年齢の目標とするBMIの範囲と、65歳以上で必要な注意点が表示されます。',
+  intro: `年齢別にBMIの目標は変わります。身長・体重・年齢を入れると、その年齢の目標範囲と、65歳以上の注意点を表示します。`,
   resume: `成人の判定基準を年齢によって動かしている公的機関はありません。${K.P.child.adultFromYears}歳から90歳まで、日本肥満学会もWHOも${K.band('japan', 'normal')}を普通体重とし、各国もすべての年齢に同じ線を使います。年齢で変わるのは「目標」です。厚生労働省の日本人の食事摂取基準（2025年版）は、目標とするBMIの範囲を${age(R[0])}で${K.dec(R[0].min, 1)}〜${K.dec(R[0].max, 1)}、${age(R[1])}で${K.dec(R[1].min, 1)}〜${K.dec(R[1].max, 1)}、${R[2].from}歳以上で${K.dec(R[2].min, 1)}〜${K.dec(R[2].max, 1)}としています。高齢者ではBMIが低いことがフレイル、転倒、死亡リスクの上昇と結びつく一方、少し多めの体重には害が見られないためです。英国NICEも数字は示さないものの、${K.P.niceOlderAge.from}歳以上では筋肉や身長の減少でBMIの信頼性が下がるとして、慎重に読むよう求めています。${K.P.child.adultFromYears}歳未満には大人の基準は当てはまらず、子どものBMIはWHOの成長基準で同じ性別・年齢の子どもと比べます。計算ツールに年齢を入れれば、適切な基準に自動で切り替わります。`,
   faqs: [
     { q: '年齢とともに健康的なBMIは変わりますか？', a: `判定基準は変わりませんが、日本では推奨される目標が変わります。目標とするBMIの下限は、${R[1].from}歳で${K.dec(R[0].min, 1)}から${K.dec(R[1].min, 1)}へ、${R[2].from}歳で${K.dec(R[2].min, 1)}へと上がります。海外の研究でも、高齢者では若い成人の最適値よりやや高いBMIで死亡率が最も低いという結果が多く、英国NICEが${K.P.niceOlderAge.from}歳以上で慎重な解釈を求める理由になっています。` },
@@ -20,7 +20,7 @@ const x: PageText = {
     const rows = R.map((r) => [age(r), `${h.dec(r.min, 1)}〜${h.dec(r.max, 1)}`, h.wRange(h.weightFrom(r.min, H), h.weightBelow(r.max + 0.1, H)), h.wRange(h.healthy('japan', H).min, h.healthy('japan', H).max)]);
     const teen = [15, 16, 17].map((y) => [`${y}歳`, h.b1(h.childCut('m', y, h.P.child.overweight)), h.b1(h.childCut('m', y, h.P.child.obesity)), h.b1(h.childCut('f', y, h.P.child.overweight)), h.b1(h.childCut('f', y, h.P.child.obesity))]);
     return `
-<h2>年齢区分ごとの目標とするBMI</h2>
+<h2>年齢別に見る、目標とするBMI</h2>
 <p>成人について年齢別に数字を示した公的な目安は、日本の目標とするBMIだけです。身長${h.cm(H)}の場合の体重に直し、日本肥満学会の普通体重と並べました。</p>
 ${h.table(['年齢', '目標とするBMI', `目標の体重（身長${h.cm(H)}）`, `普通体重（身長${h.cm(H)}）`], rows, `出典：${h.src('japan-dri-2025', '厚生労働省 2025年版')}、${h.src('japan-mhlw-bmi', '日本肥満学会の肥満度分類')}`, ['l', 'r', 'r', 'r'])}
 <p>目標の上限はどの年齢でも${h.dec(R[0].max, 1)}のままです。70歳だから重くてよいというわけではなく、上がるのは下限だけです。つまり40歳で普通体重の体重が、75歳では低すぎることがあります。</p>

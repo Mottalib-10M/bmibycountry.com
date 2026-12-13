@@ -23,7 +23,7 @@ const x: PageText = {
     const hd = ['الطول', ...h.FORMULA_IDS.map((id) => h.formula(id).replace(/ \(\d+\)/, '')), 'مؤشر 22'];
     const unit = (u: string) => (u === 'lb' ? 'رطل' : 'كغ');
     return `
-<h2>المعادلات الأربع</h2>
+<h2>الوزن المثالي في أربع معادلات</h2>
 <ul>
 ${h.FORMULA_IDS.map((id) => { const s = h.P.ideal.formulas[id]; return `<li><strong>${h.formula(id)}</strong>: للرجال ${s.m[0]} ${unit(s.unit)} + ${s.m[1]} ${unit(s.unit)} عن كل بوصة فوق خمسة أقدام، وللنساء ${s.f[0]} ${unit(s.unit)} + ${s.f[1]} ${unit(s.unit)} عن كل بوصة.</li>`; }).join('\n')}
 </ul>
