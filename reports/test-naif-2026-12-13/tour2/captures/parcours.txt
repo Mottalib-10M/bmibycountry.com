@@ -1,0 +1,24 @@
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+01 /en/ (gestes : taper=#home-h=162 · taper=#home-w=64 · taper=#home-age=45 · choisir=#home-origin=ukLower)
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-en-162-64-45-ukLower-replis-… »)
+03 /en/asian-bmi/
+03 même page, replis ouverts (« 03-en-asian-bmi-replis-… »)
+04 /en/bmi-by-age/
+04 même page, replis ouverts (« 04-en-bmi-by-age-replis-… »)
+-- téléphone neuf en es-ES : mémoire vide, les gestes qui suivent sont tapés de zéro
+05 /es/ (gestes : cliquer=[aria-labelledby="home-sex-l"] button:has-text("Hombre") · taper=#home-h=178 · taper=#home-w=84 · taper=#home-age=24)
+06 menu ☰ ouvert (rubriques dépliées)
+05 même page, replis ouverts (« 05-es-Hombre-178-84-24-replis-… »)
+07 /es/imc-para-hombres/
+07 même page, replis ouverts (« 07-es-imc-para-hombres-replis-… »)
+08 /es/imc-asiaticos/
+08 même page, replis ouverts (« 08-es-imc-asiaticos-replis-… »)
+-- téléphone neuf en ar-EG : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /ar/ (gestes : cliquer=[aria-labelledby="home-sex-l"] button:has-text("رجل") · taper=#home-h=172 · taper=#home-w=82 · taper=#home-age=61)
+10 menu ☰ ouvert (rubriques dépliées)
+09 même page, replis ouverts (« 09-ar-172-82-61-replis-… »)
+11 /ar/bmi-by-age/
+11 même page, replis ouverts (« 11-ar-bmi-by-age-replis-… »)
+12 /ar/asian-bmi/
+12 même page, replis ouverts (« 12-ar-asian-bmi-replis-… »)
