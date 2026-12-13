@@ -34,7 +34,7 @@ ${h.table(['Estatura', 'Máximo saludable, puntos asiáticos', 'Máximo saludabl
 <h2>Si vive en España o en América Latina</h2>
 <p>Ni España ni los países latinoamericanos tienen una escala propia para la población de origen asiático: su médico usará la OMS. Si su familia procede de China, de Filipinas, de Corea, de Japón o del sur de Asia, la lectura asiática es una información útil para llevar a la consulta, sobre todo si hay diabetes en la familia. No sustituye al criterio de su médico.</p>
 <h2>La cintura en adultos de origen asiático</h2>
-<p>Como el riesgo añadido procede de la grasa que rodea los órganos, la cintura dice mucho. El índice cintura/estatura del NICE sirve para cualquier origen: mantenga la cintura por debajo de la mitad de su estatura. Las líneas nacionales de cintura que se usan en Asia son más bajas para las mujeres que para los hombres y se comentan con el médico en la revisión anual.</p>
+<p>Como el riesgo añadido procede de la grasa que rodea los órganos, la cintura dice mucho. El índice cintura/estatura del NICE sirve para cualquier origen: mantenga la cintura por debajo de la mitad de su estatura. China, Japón y Corea tienen además líneas propias de cintura, distintas para mujeres y hombres, que se comentan con el médico en la revisión anual.</p>
 <p>Una línea más baja no es un diagnóstico. Es una razón para revisar antes la glucosa y la tensión. La comparación de las ocho escalas está en ${h.a('bmi-cutoffs-by-country', 'clasificación del IMC por país')}.</p>`;
   },
 };

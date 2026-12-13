@@ -32,7 +32,7 @@ ${h.table(['Height', 'Top of healthy, Asian points', 'Top of healthy, China', 'T
 <h2>The UK rule</h2>
 <p>NICE’s ${h.src('nice-ng246', 'guideline NG246')} applies the lower thresholds to adults of South Asian, Chinese, other Asian, Middle Eastern, Black African and African-Caribbean family background, including people of mixed background with one of those heritages. In practice, a GP in England uses ${h.dec(h.overFrom('niceLower'), 0)} and ${h.dec(h.obeseFrom('niceLower'), 1)} for these patients when deciding on diabetes checks or referral to a weight management service.</p>
 <h2>Waist size for Asian adults</h2>
-<p>Because the extra risk comes from fat around the organs, the waist tells a lot. NICE’s waist-to-height ratio applies to every background: keep the waist under half the height. National waist lines used in Asia are lower for women than for men and are discussed with the doctor at the annual health check.</p>
+<p>Because the extra risk comes from fat around the organs, the waist tells a lot. NICE’s waist-to-height ratio applies to every background: keep the waist under half the height. China, Japan and Korea also have waist lines of their own, different for women and men, which the doctor discusses at the annual health check.</p>
 <p>A lower line is not a diagnosis. It is a reason to check blood sugar and blood pressure sooner. The comparison of all eight scales is on ${h.a('bmi-cutoffs-by-country', 'BMI cut-offs by country')}.</p>`;
   },
 };
