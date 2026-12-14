@@ -27,7 +27,7 @@ const description = GA4_ID ? 'Google Analyticsのアクセス解析用クッキ�
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity（クッキーなし）</h2><p>ページの安定性は、クッキーを使わないモードのMicrosoft Clarityで監視しています。Clarityはクッキーを設定せず、ページの表示ごとに使い捨ての識別子を使い、ページの内容と入力値は伏せられます。<code>clarity.ms</code>をブロックすると停止します。</p></>)}
     <h2>入力した内容</h2>
-    <p>計算はお使いのブラウザの中で行われます。入力した内容はどのサーバーにも送られず、ページを閉じると消えます。</p>
+    <p>計算はお使いのブラウザの中で行われます。入力した内容はどのサーバーにも送られません。ブラウザがページ間で覚えておくことがあり、サイトデータを消去すると消えます。</p>
     <p>ご質問：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>。最終更新日：{LAST_UPDATED}。</p>
   </div>
 </PageLayout>
